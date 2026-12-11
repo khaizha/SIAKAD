@@ -19,7 +19,7 @@ class AuthenticatedSessionController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string'],
+            'username' => ['required', 'string', 'max:30'],
             'password' => ['required', 'string'],
         ]);
 
@@ -31,21 +31,32 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return match (Auth::user()->role) {
-            'admin' => redirect('/admin/dashboard'),
-            'dosen' => redirect('/dosen/dashboard'),
-            'mahasiswa' => redirect('/mahasiswa/dashboard'),
-            default => abort(403),
+        $role = Auth::user()->role;
+
+        if (! in_array($role, ['admin', 'dosen', 'mahasiswa'], true)) {
+            $this->logoutAndInvalidateSession($request);
+            abort(403);
+        }
+
+        return match ($role) {
+            'admin' => redirect()->route('admin.dashboard'),
+            'dosen' => redirect()->route('dosen.dashboard'),
+            'mahasiswa' => redirect()->route('mahasiswa.dashboard'),
         };
     }
 
     public function destroy(Request $request): RedirectResponse
     {
+        $this->logoutAndInvalidateSession($request);
+
+        return redirect('/login');
+    }
+
+    private function logoutAndInvalidateSession(Request $request): void
+    {
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
-        return redirect('/login');
     }
 }
