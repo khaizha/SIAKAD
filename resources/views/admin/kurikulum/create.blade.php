@@ -6,62 +6,120 @@
     <title>Tambah Kurikulum - SIAKAD</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 min-h-screen p-6 md:p-10">
-    <div class="max-w-3xl mx-auto">
-        <a href="{{ route('admin.kurikulum.index') }}" class="text-blue-600 hover:underline">← Kembali ke Data Kurikulum</a>
+<body class="bg-slate-100 text-slate-800 antialiased">
 
-        <div class="bg-white rounded-xl shadow p-8 mt-5">
-            <h1 class="text-2xl font-bold text-gray-800 mb-6">Tambah Data Kurikulum</h1>
+    <div class="min-h-screen lg:flex">
 
-            @if($errors->any())
-                <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-5">
-                    <ul class="list-disc pl-5">
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+        @include('admin.partials.sidebar', ['active' => 'kurikulum'])
 
-            <form action="{{ route('admin.kurikulum.store') }}" method="POST" class="space-y-5">
-                @csrf
+        <main class="min-w-0 flex-1 p-6 lg:ml-64 lg:p-8">
 
-                <div>
-                    <label class="block font-medium mb-2">Kode Kurikulum</label>
-                    <input type="text" name="kode_kurikulum" value="{{ old('kode_kurikulum') }}"
-                           class="w-full border rounded-lg p-3" placeholder="Contoh: KUR2026" required>
+            <div class="mx-auto max-w-3xl">
+
+                <a href="{{ route('admin.kurikulum.index') }}"
+                   class="text-sm font-medium text-blue-600 hover:text-blue-800">
+                    ← Kembali ke Data Kurikulum
+                </a>
+
+                <div class="mt-6 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        Tambah Data Kurikulum
+                    </h2>
+                    <p class="mt-1 text-sm text-gray-500">
+                        Tambahkan data kurikulum akademik baru.
+                    </p>
                 </div>
 
-                <div>
-                    <label class="block font-medium mb-2">Nama Kurikulum</label>
-                    <input type="text" name="nama_kurikulum" value="{{ old('nama_kurikulum') }}"
-                           class="w-full border rounded-lg p-3" placeholder="Nama kurikulum" required>
+                @if($errors->any())
+                    <div class="bg-red-100 text-red-700 p-4 rounded-lg mb-5">
+                        <ul class="list-disc pl-5">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <div class="bg-white rounded-xl shadow-sm p-6 md:p-8">
+
+                    <form action="{{ route('admin.kurikulum.store') }}"
+                          method="POST"
+                          class="space-y-5">
+
+                        @csrf
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Kode Kurikulum
+                            </label>
+                            <input type="text"
+                                   name="kode_kurikulum"
+                                   value="{{ old('kode_kurikulum') }}"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                                   placeholder="Contoh: KUR2026"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Nama Kurikulum
+                            </label>
+                            <input type="text"
+                                   name="nama_kurikulum"
+                                   value="{{ old('nama_kurikulum') }}"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                                   placeholder="Nama kurikulum"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Tahun Mulai
+                            </label>
+                            <input type="number"
+                                   name="tahun_mulai"
+                                   value="{{ old('tahun_mulai') }}"
+                                   min="2000"
+                                   max="2100"
+                                   class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Status Kurikulum
+                            </label>
+                            <select name="is_aktif"
+                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                                    required>
+                                <option value="1" {{ old('is_aktif', '1') == '1' ? 'selected' : '' }}>
+                                    Aktif
+                                </option>
+                                <option value="0" {{ old('is_aktif') === '0' ? 'selected' : '' }}>
+                                    Tidak Aktif
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="flex justify-end gap-3 border-t border-gray-100 pt-6">
+                            <a href="{{ route('admin.kurikulum.index') }}"
+                               class="px-5 py-3 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 font-medium">
+                                Batal
+                            </a>
+
+                            <button type="submit"
+                                    class="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                                Simpan
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
 
-                <div>
-                    <label class="block font-medium mb-2">Tahun Mulai</label>
-                    <input type="number" name="tahun_mulai" value="{{ old('tahun_mulai') }}"
-                           min="2000" max="2100" class="w-full border rounded-lg p-3" required>
-                </div>
+            </div>
 
-                <div>
-                    <label class="block font-medium mb-2">Status Kurikulum</label>
-                    <select name="is_aktif" class="w-full border rounded-lg p-3" required>
-                        <option value="1" {{ old('is_aktif', '1') == '1' ? 'selected' : '' }}>Aktif</option>
-                        <option value="0" {{ old('is_aktif') === '0' ? 'selected' : '' }}>Tidak Aktif</option>
-                    </select>
-                </div>
-
-                <div class="flex gap-3 pt-3">
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
-                        Simpan
-                    </button>
-                    <a href="{{ route('admin.kurikulum.index') }}" class="bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-lg">
-                        Batal
-                    </a>
-                </div>
-            </form>
-        </div>
+        </main>
     </div>
+
 </body>
 </html>

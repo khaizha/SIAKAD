@@ -28,42 +28,53 @@
                     Menu Utama
                 </p>
 
-                <nav class="space-y-2">
-                    <a href="#" class="flex items-center gap-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white">
-                        <span>▦</span>
-                        Dashboard
-                    </a>
 
-                    <a href="#" class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-                        <span>♙</span>
-                        Data Mahasiswa
-                    </a>
 
-                    <a href="#" class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-                        <span>♧</span>
-                        Data Dosen
-                    </a>
+<nav class="space-y-2">
+    <a href="{{ route('admin.dashboard') }}"
+       class="flex items-center gap-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white">
+        <span>▦</span>
+        Dashboard
+    </a>
 
-                    <a href="#" class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-                        <span>▤</span>
-                        Mata Kuliah
-                    </a>
+    <a href="{{ route('admin.mahasiswa.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
+        <span>♙</span>
+        Data Mahasiswa
+    </a>
 
-                    <a href="#" class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-                        <span>▣</span>
-                        Kurikulum
-                    </a>
+    <a href="{{ route('admin.dosen.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
+        <span>♧</span>
+        Data Dosen
+    </a>
 
-                    <a href="#" class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-                        <span>▦</span>
-                        Data Kelas
-                    </a>
+    <a href="{{ route('admin.mata-kuliah.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
+        <span>▤</span>
+        Mata Kuliah
+    </a>
 
-                    <a href="#" class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-                        <span>⚙</span>
-                        Akun Pengguna
-                    </a>
-                </nav>
+    <a href="{{ route('admin.kurikulum.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
+        <span>▣</span>
+        Kurikulum
+    </a>
+
+    <a href="{{ route('admin.kelas.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
+        <span>▦</span>
+        Data Kelas
+    </a>
+
+    <a href="{{ route('admin.akun.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
+        <span>⚙</span>
+        Akun Pengguna
+    </a>
+</nav>
+
+
             </div>
 
             <div class="mt-auto hidden border-t border-slate-700 p-5 lg:block">

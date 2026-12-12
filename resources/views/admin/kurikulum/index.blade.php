@@ -8,18 +8,10 @@
 </head>
 <body class="bg-gray-100 min-h-screen">
     <div class="flex min-h-screen">
-        <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
-            <h1 class="text-2xl font-bold mb-10">SIAKAD</h1>
-            <nav class="space-y-3">
-                <a href="{{ route('admin.dashboard') }}" class="block p-3 rounded hover:bg-slate-700">Dashboard</a>
-                <a href="{{ route('admin.mahasiswa.index') }}" class="block p-3 rounded hover:bg-slate-700">Data Mahasiswa</a>
-                <a href="{{ route('admin.dosen.index') }}" class="block p-3 rounded hover:bg-slate-700">Data Dosen</a>
-                <a href="{{ route('admin.mata-kuliah.index') }}" class="block p-3 rounded hover:bg-slate-700">Data Mata Kuliah</a>
-                <a href="{{ route('admin.kurikulum.index') }}" class="block p-3 rounded bg-blue-600">Data Kurikulum</a>
-            </nav>
-        </aside>
 
-        <main class="flex-1 p-6 md:p-10">
+        @include('admin.partials.sidebar', ['active' => 'kurikulum'])
+
+        <main class="min-w-0 flex-1 p-6 lg:ml-64 lg:p-8">
             <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
                 <div>
                     <h2 class="text-3xl font-bold text-gray-800">Data Kurikulum</h2>

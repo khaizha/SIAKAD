@@ -7,35 +7,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100 min-h-screen">
-    <div class="flex min-h-screen">
+    <div class="min-h-screen lg:flex">
 
-        <aside class="w-64 bg-slate-900 text-white p-6 hidden md:block">
-            <h1 class="text-2xl font-bold mb-10">SIAKAD</h1>
+        @include('admin.partials.sidebar', ['active' => 'mata-kuliah'])
 
-            <nav class="space-y-3">
-                <a href="{{ route('admin.dashboard') }}"
-                   class="block px-4 py-3 rounded-lg hover:bg-slate-700">
-                    Dashboard
-                </a>
-
-                <a href="{{ route('admin.mahasiswa.index') }}"
-                   class="block px-4 py-3 rounded-lg hover:bg-slate-700">
-                    Data Mahasiswa
-                </a>
-
-                <a href="{{ route('admin.dosen.index') }}"
-                   class="block px-4 py-3 rounded-lg hover:bg-slate-700">
-                    Data Dosen
-                </a>
-
-                <a href="{{ route('admin.mata-kuliah.index') }}"
-                   class="block px-4 py-3 rounded-lg bg-blue-600">
-                    Data Mata Kuliah
-                </a>
-            </nav>
-        </aside>
-
-        <main class="flex-1 p-6 md:p-10">
+        <main class="min-w-0 flex-1 p-6 lg:ml-64 lg:p-8">
             <div class="max-w-3xl mx-auto">
 
                 <a href="{{ route('admin.mata-kuliah.index') }}"

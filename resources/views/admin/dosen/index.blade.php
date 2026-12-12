@@ -9,28 +9,10 @@
 <body class="bg-slate-100 text-slate-800">
 
 <div class="flex min-h-screen">
-    <aside class="w-64 bg-slate-900 px-6 py-8 text-white">
-        <h1 class="mb-10 text-2xl font-bold">SIAKAD</h1>
 
-        <nav class="space-y-3">
-            <a href="{{ route('admin.dashboard') }}"
-               class="block rounded-lg px-4 py-3 hover:bg-slate-700">
-                Dashboard
-            </a>
+    @include('admin.partials.sidebar', ['active' => 'dosen'])
 
-            <a href="{{ route('admin.mahasiswa.index') }}"
-               class="block rounded-lg px-4 py-3 hover:bg-slate-700">
-                Data Mahasiswa
-            </a>
-
-            <a href="{{ route('admin.dosen.index') }}"
-               class="block rounded-lg bg-blue-600 px-4 py-3 font-semibold">
-                Data Dosen
-            </a>
-        </nav>
-    </aside>
-
-    <main class="flex-1 p-8">
+    <main class="min-w-0 flex-1 p-6 lg:ml-64 lg:p-8">
         <header class="mb-8 flex items-center justify-between">
             <div>
                 <h2 class="text-2xl font-bold">Data Dosen</h2>

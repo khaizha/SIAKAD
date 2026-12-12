@@ -7,6 +7,9 @@ use App\Models\Mahasiswa;
 use App\Models\Dosen;
 use App\Models\MataKuliah;
 use App\Models\Kelas;
+use App\Models\Jadwal;
+use App\Models\Krs;
+use App\Models\Nilai;
 use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
@@ -43,22 +46,22 @@ class DashboardController extends Controller
 
             'activities' => [
                 [
-                    'title' => 'Tahun ajaran baru',
-                    'description' => 'Persiapan data akademik semester baru.',
-                    'date' => '01 Desember 2026',
-                    'status' => 'Informasi',
+                    'title' => 'Total Jadwal Kuliah',
+                    'description' => Jadwal::count() . ' jadwal telah terdaftar.',
+                    'date' => 'Data terbaru',
+                    'status' => 'Akademik',
                 ],
                 [
-                    'title' => 'Pembaruan data mahasiswa',
-                    'description' => 'Data mahasiswa perlu diperiksa kembali.',
-                    'date' => '30 November 2026',
-                    'status' => 'Pengingat',
+                    'title' => 'Pengajuan KRS',
+                    'description' => Krs::count() . ' data KRS telah tercatat.',
+                    'date' => 'Data terbaru',
+                    'status' => 'Akademik',
                 ],
                 [
-                    'title' => 'Pengelolaan jadwal kuliah',
-                    'description' => 'Pastikan jadwal kuliah sudah diperbarui.',
-                    'date' => '28 November 2026',
-                    'status' => 'Informasi',
+                    'title' => 'Data Nilai',
+                    'description' => Nilai::count() . ' data nilai telah tercatat.',
+                    'date' => 'Data terbaru',
+                    'status' => 'Akademik',
                 ],
             ],
         ]);

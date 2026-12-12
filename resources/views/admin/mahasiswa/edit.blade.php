@@ -8,23 +8,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100">
-    <div class="flex min-h-screen">
-        <aside class="w-64 bg-slate-900 text-white p-6">
-            <h1 class="text-xl font-bold mb-10">SIAKAD</h1>
+    <div class="min-h-screen lg:flex">
+        @include('admin.partials.sidebar', ['active' => 'mahasiswa'])
 
-            <nav class="space-y-3">
-                <a href="{{ route('admin.dashboard') }}"
-                   class="block p-3 rounded-lg hover:bg-slate-800">
-                    Dashboard
-                </a>
-                <a href="{{ route('admin.mahasiswa.index') }}"
-                   class="block p-3 rounded-lg bg-blue-600">
-                    Data Mahasiswa
-                </a>
-            </nav>
-        </aside>
-
-        <main class="flex-1 p-8">
+        <main class="min-w-0 flex-1 p-6 lg:ml-64 lg:p-8">
             <div class="mb-8">
                 <h2 class="text-2xl font-bold text-gray-800">
                     Edit Mahasiswa

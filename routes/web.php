@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DosenController;
 use App\Http\Controllers\Admin\MataKuliahController;
 use App\Http\Controllers\Admin\KurikulumController;
+use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\AkunPenggunaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -69,3 +71,26 @@ Route::delete('/admin/mata-kuliah/{mataKuliah}', [MataKuliahController::class, '
     
 Route::resource('admin/kurikulum', KurikulumController::class)
     ->names('admin.kurikulum');
+// CRUD Data Kelas
+Route::resource('admin/kelas', KelasController::class)
+    ->parameters(['kelas' => 'kelas'])
+    ->except(['show'])
+    ->names('admin.kelas');
+// CRUD Akun Pengguna
+Route::get('/admin/akun-pengguna', [AkunPenggunaController::class, 'index'])
+    ->name('admin.akun.index');
+
+Route::get('/admin/akun-pengguna/create', [AkunPenggunaController::class, 'create'])
+    ->name('admin.akun.create');
+
+Route::post('/admin/akun-pengguna', [AkunPenggunaController::class, 'store'])
+    ->name('admin.akun.store');
+
+Route::get('/admin/akun-pengguna/{user}/edit', [AkunPenggunaController::class, 'edit'])
+    ->name('admin.akun.edit');
+
+Route::put('/admin/akun-pengguna/{user}', [AkunPenggunaController::class, 'update'])
+    ->name('admin.akun.update');
+
+Route::delete('/admin/akun-pengguna/{user}', [AkunPenggunaController::class, 'destroy'])
+    ->name('admin.akun.destroy');

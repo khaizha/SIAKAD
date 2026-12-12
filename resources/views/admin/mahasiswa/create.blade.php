@@ -10,34 +10,7 @@
 
 <div class="min-h-screen lg:flex">
 
-    <!-- Sidebar -->
-    <aside class="w-full bg-slate-900 text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col">
-        <div class="flex items-center gap-3 border-b border-slate-700 px-6 py-6">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold">S</div>
-            <div>
-                <h1 class="text-xl font-bold">SIAKAD</h1>
-                <p class="text-xs text-slate-400">Sistem Informasi Akademik</p>
-            </div>
-        </div>
-
-        <div class="px-5 py-5">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Menu Utama</p>
-            <nav class="space-y-2">
-                <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">Dashboard</a>
-                <a href="{{ route('admin.mahasiswa.index') }}" class="block rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white">Data Mahasiswa</a>
-                <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">Data Dosen</a>
-                <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">Mata Kuliah</a>
-                <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">Kurikulum</a>
-                <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">Data Kelas</a>
-                <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800">Akun Pengguna</a>
-            </nav>
-        </div>
-
-        <div class="mt-auto hidden border-t border-slate-700 p-5 lg:block">
-            <p class="text-xs text-slate-500">SIAKAD Admin Panel</p>
-            <p class="mt-1 text-xs text-slate-400">Versi Pengembangan</p>
-        </div>
-    </aside>
+    @include('admin.partials.sidebar', ['active' => 'mahasiswa'])
 
     <!-- Main Content -->
     <main class="min-w-0 flex-1 lg:ml-64">
