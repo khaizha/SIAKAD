@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Krs extends Model
 {
@@ -29,5 +30,26 @@ class Krs extends Model
     public function mahasiswa(): BelongsTo
     {
         return $this->belongsTo(Mahasiswa::class, 'nim', 'nim');
+    }
+
+    public function details(): HasMany
+    {
+        return $this->hasMany(KrsDetail::class, 'krs_id');
+    }
+
+    public function bisaDiedit(): bool
+    {
+        return in_array($this->status, ['draft', 'ditolak'], true);
+    }
+
+    public function hitungUlangTotalSks(): int
+    {
+        $total = (int) $this->details()
+            ->join('mata_kuliahs', 'mata_kuliahs.kode_mk', '=', 'krs_details.kode_mk')
+            ->sum('mata_kuliahs.sks');
+
+        $this->update(['total_sks' => $total]);
+
+        return $total;
     }
 }

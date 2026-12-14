@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MataKuliah extends Model
 {
@@ -21,4 +23,14 @@ class MataKuliah extends Model
         'program_studi',
         'kategori',
     ];
+
+    public function kurikulum(): BelongsTo
+    {
+        return $this->belongsTo(Kurikulum::class, 'kurikulum_id');
+    }
+
+    public function jadwals(): HasMany
+    {
+        return $this->hasMany(Jadwal::class, 'kode_mk', 'kode_mk');
+    }
 }

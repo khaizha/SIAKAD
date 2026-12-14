@@ -22,6 +22,7 @@
         .navbar-siakad {
             min-height: 4.25rem;
             background: var(--siakad-navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .brand-mark {
@@ -39,9 +40,12 @@
 
         .sidebar {
             --bs-offcanvas-width: 17rem;
+            --bs-offcanvas-bg: var(--siakad-navy);
+            --bs-offcanvas-color: #fff;
             z-index: 1045;
             width: 17rem;
-            background: #fff;
+            background-color: var(--siakad-navy) !important;
+            color: #fff;
         }
 
         .sidebar-nav .nav-link {
@@ -50,23 +54,23 @@
             min-height: 2.75rem;
             padding: 0.65rem 0.85rem;
             border-radius: 0.6rem;
-            color: #526174;
+            color: rgba(255, 255, 255, 0.78);
             font-weight: 500;
         }
 
         .sidebar-nav .nav-link:hover {
-            background: #f0f3f7;
-            color: var(--siakad-navy);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
         }
 
         .sidebar-nav .nav-link.active {
-            background: #e8eef5;
-            color: var(--siakad-navy);
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
             font-weight: 600;
         }
 
         .sidebar-label {
-            color: #8290a1;
+            color: rgba(255, 255, 255, 0.55);
             font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 0.09em;
@@ -84,8 +88,9 @@
                 position: static;
                 visibility: visible;
                 transform: none;
+                background-color: var(--siakad-navy) !important;
                 border-top: 0;
-                border-right: 1px solid #e6eaf0;
+                border-right: 1px solid rgba(255, 255, 255, 0.12);
                 border-bottom: 0;
                 border-left: 0;
             }
@@ -127,9 +132,9 @@
 
     <div class="app-shell d-lg-flex flex-grow-1">
         <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
-            <div class="offcanvas-header d-lg-none border-bottom">
-                <h2 class="offcanvas-title h6 mb-0" id="appSidebarLabel">Navigasi SIAKAD</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
+            <div class="offcanvas-header d-lg-none border-bottom border-light border-opacity-10">
+                <h2 class="offcanvas-title h6 mb-0 text-white" id="appSidebarLabel">Navigasi SIAKAD</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
             </div>
 
             <div class="offcanvas-body d-flex flex-column p-3">
@@ -149,7 +154,7 @@
                     @elseif ($role === 'mahasiswa')
                         <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}" href="{{ route('mahasiswa.dashboard') }}">Dashboard</a>
                         <a class="nav-link" href="#">Profil</a>
-                        <a class="nav-link" href="#">KRS</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.krs.index') }}">KRS</a>
                         <a class="nav-link" href="#">Jadwal Kuliah</a>
                         <a class="nav-link" href="#">Nilai</a>
                         <a class="nav-link" href="#">KHS</a>

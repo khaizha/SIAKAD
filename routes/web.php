@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Mahasiswa\DashboardController;
+use App\Http\Controllers\Mahasiswa\KrsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -38,4 +39,8 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->name('mahasiswa.')
     ->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+        Route::get('/krs', [KrsController::class, 'index'])->name('krs.index');
+        Route::post('/krs/items', [KrsController::class, 'storeItem'])->name('krs.items.store');
+        Route::delete('/krs/items/{detail}', [KrsController::class, 'destroyItem'])->name('krs.items.destroy');
+        Route::post('/krs/submit', [KrsController::class, 'submit'])->name('krs.submit');
     });

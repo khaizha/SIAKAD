@@ -40,6 +40,21 @@ class Mahasiswa extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function dosenWali(): BelongsTo
+    {
+        return $this->belongsTo(Dosen::class, 'dosen_wali_nidn', 'nidn');
+    }
+
+    public function kelas(): BelongsTo
+    {
+        return $this->belongsTo(Kelas::class, 'kelas_id');
+    }
+
+    public function kurikulum(): BelongsTo
+    {
+        return $this->belongsTo(Kurikulum::class, 'kurikulum_id');
+    }
+
     public function krs(): HasMany
     {
         return $this->hasMany(Krs::class, 'nim', 'nim');
