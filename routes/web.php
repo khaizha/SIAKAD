@@ -43,4 +43,5 @@ Route::middleware(['auth', 'role:mahasiswa'])
         Route::post('/krs/items', [KrsController::class, 'storeItem'])->name('krs.items.store');
         Route::delete('/krs/items/{detail}', [KrsController::class, 'destroyItem'])->name('krs.items.destroy');
         Route::post('/krs/submit', [KrsController::class, 'submit'])->name('krs.submit');
+        Route::post('/krs/cancel', [KrsController::class, 'cancel'])->name('krs.cancel');
     });

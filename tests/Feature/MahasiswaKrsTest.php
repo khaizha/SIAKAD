@@ -229,7 +229,8 @@ class MahasiswaKrsTest extends TestCase
         $this->actingAs($data['user'])
             ->get(route('mahasiswa.krs.index'))
             ->assertOk()
-            ->assertSee('Pending / Menunggu Persetujuan');
+            ->assertSee('Pending / Menunggu Persetujuan')
+            ->assertSee('Batalkan Pengajuan');
 
         $detail = $krs->details()->firstOrFail();
 
@@ -245,7 +246,44 @@ class MahasiswaKrsTest extends TestCase
         $this->actingAs($data['user'])
             ->get(route('mahasiswa.krs.index'))
             ->assertOk()
-            ->assertSee('Status KRS: Disetujui');
+            ->assertSee('Status KRS: Disetujui')
+            ->assertDontSee('Batalkan Pengajuan');
+
+        $this->actingAs($data['user'])
+            ->post(route('mahasiswa.krs.cancel'))
+            ->assertSessionHasErrors('krs');
+    }
+
+    public function test_mahasiswa_bisa_membatalkan_pengajuan_krs_saat_menunggu(): void
+    {
+        $data = $this->siapkanDataDasar();
+
+        $this->actingAs($data['user'])
+            ->post(route('mahasiswa.krs.items.store'), [
+                'jadwal_ids' => [$data['jadwal1']->id, $data['jadwal2']->id],
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->actingAs($data['user'])
+            ->post(route('mahasiswa.krs.submit'))
+            ->assertSessionHasNoErrors();
+
+        $this->actingAs($data['user'])
+            ->post(route('mahasiswa.krs.cancel'))
+            ->assertRedirect(route('mahasiswa.krs.index'))
+            ->assertSessionHasNoErrors();
+
+        $krs = Krs::query()->where('nim', $data['mahasiswa']->nim)->firstOrFail();
+        $this->assertSame('draft', $krs->status);
+
+        $detail = $krs->details()->firstOrFail();
+
+        $this->actingAs($data['user'])
+            ->delete(route('mahasiswa.krs.items.destroy', $detail))
+            ->assertRedirect(route('mahasiswa.krs.index'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(3, (int) $krs->fresh()->total_sks);
     }
 
     public function test_mahasiswa_tidak_bisa_menghapus_item_krs_milik_mahasiswa_lain(): void

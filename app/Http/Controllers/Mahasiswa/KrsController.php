@@ -220,6 +220,40 @@ class KrsController extends Controller
             ->with('status', 'KRS berhasil diajukan dan sedang menunggu persetujuan Dosen Wali.');
     }
 
+    public function cancel(): RedirectResponse
+    {
+        $mahasiswa = $this->mahasiswaAktif();
+        $krsSaatIni = $this->krsSemesterAktif($mahasiswa);
+
+        if ($krsSaatIni === null || $krsSaatIni->status !== 'menunggu') {
+            return back()->withErrors([
+                'krs' => 'Pengajuan KRS hanya dapat dibatalkan saat status masih menunggu persetujuan.',
+            ]);
+        }
+
+        DB::transaction(function () use ($krsSaatIni): void {
+            $krs = Krs::query()
+                ->whereKey($krsSaatIni->id)
+                ->lockForUpdate()
+                ->first();
+
+            if ($krs === null || $krs->status !== 'menunggu') {
+                throw ValidationException::withMessages([
+                    'krs' => 'Pengajuan KRS hanya dapat dibatalkan saat status masih menunggu persetujuan.',
+                ]);
+            }
+
+            $krs->update([
+                'status' => 'draft',
+                'verified_at' => null,
+            ]);
+        });
+
+        return redirect()
+            ->route('mahasiswa.krs.index')
+            ->with('status', 'Pengajuan KRS dibatalkan. Anda dapat mengubah mata kuliah kembali.');
+    }
+
     private function mahasiswaAktif(): Mahasiswa
     {
         $mahasiswa = auth()->user()?->mahasiswa()->with(['kurikulum', 'kelas', 'dosenWali'])->first();

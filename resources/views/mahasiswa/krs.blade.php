@@ -133,24 +133,36 @@
                         <p class="small text-secondary mb-3">
                             @if ($bisaDiedit)
                                 Pastikan seluruh mata kuliah sudah sesuai sebelum diajukan ke Dosen Wali.
+                            @elseif ($status === 'menunggu')
+                                KRS sedang menunggu persetujuan. Anda dapat membatalkan pengajuan jika perlu mengubah mata kuliah.
                             @else
-                                KRS sudah dikirimkan untuk proses verifikasi akademik.
+                                KRS sudah disetujui oleh Dosen Wali dan bersifat final.
                             @endif
                         </p>
                     </div>
 
-                    <form method="POST" action="{{ route('mahasiswa.krs.submit') }}">
-                        @csrf
-                        <button
-                            type="submit"
-                            class="btn btn-primary w-100"
-                            style="background-color: #0F294A; border-color: #0F294A;"
-                            @disabled(! $bisaDiedit || $detailKrs->isEmpty())
-                        >
-                            <i class="bi bi-send me-1"></i>
-                            {{ $status === 'ditolak' ? 'Ajukan Ulang KRS' : 'Ajukan KRS' }}
-                        </button>
-                    </form>
+                    @if ($status === 'menunggu')
+                        <form method="POST" action="{{ route('mahasiswa.krs.cancel') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger w-100">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Batalkan Pengajuan
+                            </button>
+                        </form>
+                    @else
+                        <form method="POST" action="{{ route('mahasiswa.krs.submit') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100"
+                                style="background-color: #0F294A; border-color: #0F294A;"
+                                @disabled(! $bisaDiedit || $detailKrs->isEmpty())
+                            >
+                                <i class="bi bi-send me-1"></i>
+                                {{ $status === 'ditolak' ? 'Ajukan Ulang KRS' : 'Ajukan KRS' }}
+                            </button>
+                        </form>
+                    @endif
                 </div>
             </div>
         </div>
