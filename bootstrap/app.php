@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Middleware\EnsureUserRole;
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,15 +14,18 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'role' => EnsureUserRole::class,
+            'role' => RoleMiddleware::class,
         ]);
 
         $middleware->redirectGuestsTo('/login');
 
         $middleware->redirectUsersTo(function (Request $request) {
-            return $request->user()?->role === 'mahasiswa'
-                ? route('mahasiswa.dashboard')
-                : '/';
+            return match ($request->user()?->role) {
+                'admin' => route('admin.dashboard'),
+                'dosen' => route('dosen.dashboard'),
+                'mahasiswa' => route('mahasiswa.dashboard'),
+                default => '/',
+            };
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

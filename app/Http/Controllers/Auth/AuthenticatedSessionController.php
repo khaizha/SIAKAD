@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
-class LoginController extends Controller
+class AuthenticatedSessionController extends Controller
 {
     public function create(): View
     {
@@ -23,28 +23,40 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::attempt($credentials)) {
             throw ValidationException::withMessages([
-                'username' => 'NIM/username atau kata sandi tidak sesuai.',
+                'username' => __('auth.failed'),
             ]);
         }
 
         $request->session()->regenerate();
 
-        $target = $request->user()->role === 'mahasiswa'
-            ? route('mahasiswa.dashboard')
-            : url('/');
+        $role = Auth::user()->role;
 
-        return redirect()->intended($target);
+        if (! in_array($role, ['admin', 'dosen', 'mahasiswa'], true)) {
+            $this->logoutAndInvalidateSession($request);
+            abort(403);
+        }
+
+        return match ($role) {
+            'admin' => redirect()->route('admin.dashboard'),
+            'dosen' => redirect()->route('dosen.dashboard'),
+            'mahasiswa' => redirect()->route('mahasiswa.dashboard'),
+        };
     }
 
     public function destroy(Request $request): RedirectResponse
+    {
+        $this->logoutAndInvalidateSession($request);
+
+        return redirect('/login');
+    }
+
+    private function logoutAndInvalidateSession(Request $request): void
     {
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
-        return redirect()->route('login');
     }
 }

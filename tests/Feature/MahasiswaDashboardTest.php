@@ -59,6 +59,29 @@ class MahasiswaDashboardTest extends TestCase
             ->assertSee('Raka Pratama');
     }
 
+    public function test_admin_dan_dosen_diarahkan_ke_dashboard_masing_masing(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'password' => 'password123']);
+        $dosen = User::factory()->create(['role' => 'dosen', 'password' => 'password123']);
+
+        $this->post(route('login.store'), [
+            'username' => $admin->username,
+            'password' => 'password123',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->get(route('login'))
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->post(route('logout'))->assertRedirect(route('login'));
+
+        $this->post(route('login.store'), [
+            'username' => $dosen->username,
+            'password' => 'password123',
+        ])->assertRedirect(route('dosen.dashboard'));
+
+        $this->get(route('dosen.dashboard'))->assertOk();
+    }
+
     /**
      * @return array{0: User, 1: Mahasiswa}
      */
