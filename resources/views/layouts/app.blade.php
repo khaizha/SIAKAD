@@ -155,7 +155,7 @@
                         <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}" href="{{ route('mahasiswa.dashboard') }}">Dashboard</a>
                         <a class="nav-link" href="#">Profil</a>
                         <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.krs.index') }}">KRS</a>
-                        <a class="nav-link" href="#">Jadwal Kuliah</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.jadwal.*') ? 'active' : '' }}" href="{{ route('mahasiswa.jadwal.index') }}">Jadwal Kuliah</a>
                         <a class="nav-link" href="#">Nilai</a>
                         <a class="nav-link" href="#">KHS</a>
                     @endif

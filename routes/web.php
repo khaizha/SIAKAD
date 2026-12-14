@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Mahasiswa\DashboardController;
+use App\Http\Controllers\Mahasiswa\JadwalController;
 use App\Http\Controllers\Mahasiswa\KrsController;
 use Illuminate\Support\Facades\Route;
 
@@ -44,4 +45,5 @@ Route::middleware(['auth', 'role:mahasiswa'])
         Route::delete('/krs/items/{detail}', [KrsController::class, 'destroyItem'])->name('krs.items.destroy');
         Route::post('/krs/submit', [KrsController::class, 'submit'])->name('krs.submit');
         Route::post('/krs/cancel', [KrsController::class, 'cancel'])->name('krs.cancel');
+        Route::get('/jadwal', JadwalController::class)->name('jadwal.index');
     });
