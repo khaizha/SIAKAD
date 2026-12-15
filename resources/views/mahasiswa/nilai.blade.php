@@ -60,7 +60,7 @@
                 A (&ge;80 = 4,00) &middot; A- (&ge;75 = 3,75) &middot; B+ (&ge;70 = 3,50) &middot; B (&ge;65 = 3,00) &middot; C (&ge;55 = 2,00) &middot; D (&ge;40 = 1,00) &middot; E (&lt;40 = 0,00)
             </div>
             <div class="fw-semibold" style="color: #0F294A;">
-                IPK Kumulatif: {{ $formatAngka($rekap['ipk']) }}
+                IPK Kumulatif: {{ $formatAngka($rekap['ipk'] ?? 0.0) }}
             </div>
         </div>
 

@@ -119,7 +119,7 @@
                 <div class="card border-0 shadow-sm rounded-3 bg-white h-100 khs-ipk-card text-white" style="background-color: #0F294A !important;">
                     <div class="card-body p-4">
                         <div class="small text-white-50 mb-1">IPK Kumulatif</div>
-                        <div class="display-6 fw-semibold">{{ $formatAngka($rekap['ipk']) }}</div>
+                        <div class="display-6 fw-semibold">{{ $formatAngka($rekap['ipk'] ?? 0.0) }}</div>
                         <div class="small text-white-50 mt-1">
                             @if ($rekap['ipk'] === null)
                                 Belum ada mata kuliah yang dinilai.
@@ -137,7 +137,7 @@
                         <div class="small text-secondary mb-1">
                             IPS {{ $blokAktif ? 'Semester '.$blokAktif['semester'] : 'Terakhir' }}
                         </div>
-                        <div class="display-6 fw-semibold">{{ $formatAngka($blokAktif['ips'] ?? null) }}</div>
+                        <div class="display-6 fw-semibold">{{ $formatAngka($blokAktif['ips'] ?? 0.0) }}</div>
                         <div class="small text-secondary mt-1">
                             @if ($blokAktif && $blokAktif['ips'] !== null)
                                 Total mutu {{ $formatAngka($blokAktif['total_mutu']) }} dari {{ $blokAktif['sks_dinilai'] }} SKS dinilai.
@@ -208,7 +208,7 @@
                                         {{ $baris['ips'] === null ? 'Belum ada nilai' : $formatAngka($baris['ips']) }}
                                     </td>
                                     <td class="text-end fw-semibold" style="color: #0F294A;">
-                                        {{ $baris['ipk_kumulatif'] === null ? '—' : $formatAngka($baris['ipk_kumulatif']) }}
+                                        {{ $formatAngka($baris['ipk_kumulatif'] ?? 0.0) }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -222,7 +222,7 @@
                                 <th class="text-end">{{ $formatAngka($rekap['total_mutu']) }}</th>
                                 <th class="text-end">—</th>
                                 <th class="text-end" style="color: #0F294A;">
-                                    IPK: {{ $formatAngka($rekap['ipk']) }}
+                                    IPK: {{ $formatAngka($rekap['ipk'] ?? 0.0) }}
                                 </th>
                             </tr>
                         </tfoot>

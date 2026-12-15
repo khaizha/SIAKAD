@@ -105,7 +105,7 @@
                                     <th colspan="3"></th>
                                 @endif
                                 <th colspan="2" class="text-end">
-                                    IPS: {{ $blok['ips'] === null ? '—' : $formatAngka($blok['ips']) }}
+                                    IPS: {{ $formatAngka($blok['ips'] ?? 0.0) }}
                                 </th>
                                 <th class="text-end text-secondary small">SKS Dinilai: {{ $blok['sks_dinilai'] }}</th>
                                 <th class="text-end">{{ $formatAngka($blok['total_mutu']) }}</th>

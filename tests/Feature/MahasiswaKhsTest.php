@@ -161,6 +161,92 @@ class MahasiswaKhsTest extends TestCase
             ->get(route('mahasiswa.khs.index'))
             ->assertOk()
             ->assertSee('Kartu Hasil Studi Belum Tersedia');
+
+        $this->actingAs($user)
+            ->get(route('mahasiswa.nilai.index'))
+            ->assertOk()
+            ->assertSee('Belum Ada Data Nilai');
+    }
+
+    public function test_khs_menampilkan_nol_koma_nol_nol_saat_krs_disetujui_belum_ada_nilai(): void
+    {
+        $user = User::factory()->create(['role' => 'mahasiswa']);
+        $dosenUser = User::factory()->create(['role' => 'dosen']);
+        $dosen = Dosen::query()->create([
+            'nidn' => '0412038809',
+            'user_id' => $dosenUser->id,
+            'nama' => 'Dr. Siti',
+            'email' => 'siti@siakad.test',
+            'jabatan' => 'Lektor',
+            'program_studi' => 'Informatika',
+            'is_wali' => true,
+        ]);
+        $kurikulum = Kurikulum::query()->create([
+            'kode_kurikulum' => 'KUR-IF-2026',
+            'nama_kurikulum' => 'Kurikulum 2026',
+            'tahun_mulai' => 2026,
+            'is_aktif' => true,
+        ]);
+        $kelas = Kelas::query()->create([
+            'kode_kelas' => 'IF-26A',
+            'nama_kelas' => 'IF 2026 A',
+            'program_studi' => 'Informatika',
+            'angkatan' => 2026,
+            'kapasitas' => 40,
+        ]);
+        $mahasiswa = Mahasiswa::query()->create([
+            'nim' => '412260001',
+            'user_id' => $user->id,
+            'dosen_wali_nidn' => $dosen->nidn,
+            'kelas_id' => $kelas->id,
+            'kurikulum_id' => $kurikulum->id,
+            'nama' => 'Mahasiswa Belum Dinilai',
+            'jenis_kelamin' => 'L',
+            'program_studi' => 'Informatika',
+            'angkatan' => 2026,
+            'semester_aktif' => 1,
+            'jatah_sks' => 24,
+            'status_akademik' => 'Aktif',
+        ]);
+        MataKuliah::query()->create([
+            'kode_mk' => 'IF101',
+            'kurikulum_id' => $kurikulum->id,
+            'nama_mk' => 'Algoritma Dasar',
+            'sks' => 3,
+            'semester' => 1,
+            'program_studi' => 'Informatika',
+            'kategori' => 'Wajib',
+        ]);
+        $jadwal = Jadwal::query()->create([
+            'kode_mk' => 'IF101',
+            'nidn' => $dosen->nidn,
+            'kelas_id' => $kelas->id,
+            'hari' => 'Senin',
+            'jam_mulai' => '08:00:00',
+            'jam_selesai' => '10:00:00',
+            'ruangan' => 'R.101',
+            'tahun_ajaran' => '2026/2027',
+        ]);
+        $krs = Krs::query()->create([
+            'nim' => $mahasiswa->nim,
+            'semester' => 1,
+            'tahun_ajaran' => '2026/2027',
+            'total_sks' => 3,
+            'status' => 'disetujui',
+            'verified_at' => now(),
+        ]);
+        KrsDetail::query()->create([
+            'krs_id' => $krs->id,
+            'jadwal_id' => $jadwal->id,
+            'kode_mk' => 'IF101',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('mahasiswa.khs.index'))
+            ->assertOk()
+            ->assertSee('0,00')
+            ->assertSee('Belum Dinilai')
+            ->assertSee('Belum ada nilai pada semester ini.');
     }
 
     /**

@@ -247,7 +247,21 @@ class MahasiswaKrsTest extends TestCase
             ->get(route('mahasiswa.krs.index'))
             ->assertOk()
             ->assertSee('Status KRS: Disetujui')
+            ->assertSee('KRS Terkunci')
+            ->assertSee('Terkunci')
+            ->assertDontSee('Tambah Mata Kuliah Terpilih')
+            ->assertDontSee('>Hapus<', false)
             ->assertDontSee('Batalkan Pengajuan');
+
+        $this->actingAs($data['user'])
+            ->post(route('mahasiswa.krs.items.store'), [
+                'jadwal_id' => $data['jadwal1']->id,
+            ])
+            ->assertSessionHasErrors('krs');
+
+        $this->actingAs($data['user'])
+            ->delete(route('mahasiswa.krs.items.destroy', $detail))
+            ->assertSessionHasErrors('krs');
 
         $this->actingAs($data['user'])
             ->post(route('mahasiswa.krs.cancel'))

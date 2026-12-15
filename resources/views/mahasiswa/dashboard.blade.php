@@ -53,7 +53,7 @@
                         <i class="bi bi-award"></i>
                         <span>IPK Kumulatif</span>
                     </div>
-                    <div class="display-6 fw-semibold mt-2 mb-1">{{ $formatIndeks($ringkasan['ipk']) }}</div>
+                    <div class="display-6 fw-semibold mt-2 mb-1">{{ $formatIndeks($ringkasan['ipk'] ?? 0.0) }}</div>
                     <p class="small text-white-50 mb-0">
                         @if ($ringkasan['ipk'] === null)
                             Nilai belum tersedia. IPK terhitung setelah ada nilai mata kuliah.
@@ -87,7 +87,7 @@
                 <div class="col-sm-4">
                     <div class="border rounded-3 p-3 h-100">
                         <div class="small text-secondary">IPK</div>
-                        <div class="fs-5 fw-semibold">{{ $formatIndeks($ringkasan['ipk']) }}</div>
+                        <div class="fs-5 fw-semibold">{{ $formatIndeks($ringkasan['ipk'] ?? 0.0) }}</div>
                     </div>
                 </div>
             </div>

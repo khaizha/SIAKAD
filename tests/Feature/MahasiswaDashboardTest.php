@@ -47,6 +47,34 @@ class MahasiswaDashboardTest extends TestCase
             ->assertDontSee('>Dashboard<', false);
     }
 
+    public function test_dashboard_aman_saat_sks_dan_nilai_masih_nol(): void
+    {
+        $user = User::factory()->create([
+            'username' => '412250090',
+            'name' => 'Mahasiswa Baru',
+            'role' => 'mahasiswa',
+        ]);
+
+        Mahasiswa::query()->create([
+            'nim' => '412250090',
+            'user_id' => $user->id,
+            'nama' => 'Mahasiswa Baru',
+            'jenis_kelamin' => 'L',
+            'program_studi' => 'Informatika',
+            'angkatan' => 2026,
+            'semester_aktif' => 1,
+            'jatah_sks' => 24,
+            'status_akademik' => 'Aktif',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('mahasiswa.dashboard'))
+            ->assertOk()
+            ->assertSee('0 SKS')
+            ->assertSee('0,00')
+            ->assertSee('Belum ada KRS yang disetujui.');
+    }
+
     public function test_mahasiswa_bisa_masuk_dan_melihat_dashboard(): void
     {
         [$user] = $this->buatMahasiswaDenganNilai();

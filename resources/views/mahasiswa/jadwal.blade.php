@@ -167,23 +167,27 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($jadwalPerHari as $hari => $jadwals)
-                                @foreach ($jadwals as $jadwal)
-                                    @php
-                                        $mk = $jadwal->mataKuliah;
-                                    @endphp
-                                    <tr>
-                                        <td class="fw-medium">{{ $hari }}</td>
-                                        <td>{{ substr((string) $jadwal->jam_mulai, 0, 5) }}–{{ substr((string) $jadwal->jam_selesai, 0, 5) }}</td>
-                                        <td class="fw-semibold">{{ $jadwal->kode_mk }}</td>
-                                        <td>{{ $mk?->nama_mk ?? '-' }}</td>
-                                        <td><span class="badge bg-light text-dark border">{{ $mk?->sks ?? 0 }} SKS</span></td>
-                                        <td>{{ $jadwal->kelas?->kode_kelas ?? '-' }}</td>
-                                        <td>{{ $jadwal->ruangan }}</td>
-                                        <td>{{ $jadwal->dosen?->nama ?? '-' }}</td>
-                                    </tr>
-                                @endforeach
-                            @endforeach
+                            @forelse ($jadwalPerHari->flatten(1) as $jadwal)
+                                @php
+                                    $mk = $jadwal->mataKuliah;
+                                @endphp
+                                <tr>
+                                    <td class="fw-medium">{{ $jadwal->hari }}</td>
+                                    <td>{{ substr((string) $jadwal->jam_mulai, 0, 5) }}–{{ substr((string) $jadwal->jam_selesai, 0, 5) }}</td>
+                                    <td class="fw-semibold">{{ $jadwal->kode_mk }}</td>
+                                    <td>{{ $mk?->nama_mk ?? '-' }}</td>
+                                    <td><span class="badge bg-light text-dark border">{{ $mk?->sks ?? 0 }} SKS</span></td>
+                                    <td>{{ $jadwal->kelas?->kode_kelas ?? '-' }}</td>
+                                    <td>{{ $jadwal->ruangan }}</td>
+                                    <td>{{ $jadwal->dosen?->nama ?? '-' }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="text-center text-secondary py-4">
+                                        Belum ada jadwal mata kuliah yang tersedia untuk KRS semester ini.
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
