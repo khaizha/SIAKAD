@@ -12,14 +12,13 @@ class DosenLocalPreview
 {
     private const PREVIEW_NIDN = '0412038801';
 
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
-        if (app()->environment('local') && $request->user() === null) {
+        if ($request->user() === null) {
+            if (! app()->environment('local')) {
+                abort(401);
+            }
+
             $previewUser = Dosen::query()
                 ->with('user')
                 ->find(self::PREVIEW_NIDN)
@@ -31,7 +30,9 @@ class DosenLocalPreview
                 'Akun dosen preview lokal tidak tersedia.'
             );
 
-            $request->setUserResolver(static fn (): User => $previewUser);
+            $request->setUserResolver(
+                static fn (): User => $previewUser
+            );
         }
 
         return $next($request);

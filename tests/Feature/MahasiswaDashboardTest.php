@@ -94,6 +94,18 @@ class MahasiswaDashboardTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin', 'password' => 'password123']);
         $dosen = User::factory()->create(['role' => 'dosen', 'password' => 'password123']);
 
+        DB::table('dosens')->insert([
+            'nidn' => '0412038801',
+            'user_id' => $dosen->id,
+            'nama' => $dosen->name,
+            'email' => $dosen->email,
+            'jabatan' => 'Dosen',
+            'program_studi' => 'Informatika',
+            'is_wali' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         $this->post(route('login.store'), [
             'username' => $admin->username,
             'password' => 'password123',

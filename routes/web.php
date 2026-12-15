@@ -44,7 +44,7 @@ Route::middleware(['auth', 'role:admin'])
 // Modul Dosen
 Route::prefix('dosen')
     ->name('dosen.')
-    ->middleware(['auth', DosenLocalPreview::class, 'role:dosen'])
+    ->middleware([DosenLocalPreview::class, 'role:dosen'])
     ->group(function () {
         Route::get('/dashboard', [DosenDashboardController::class, 'index'])
             ->name('dashboard');
