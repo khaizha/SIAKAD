@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Dosen\DashboardController;
 use App\Http\Controllers\Dosen\JadwalMengajarController;
+use App\Http\Controllers\Dosen\MahasiswaBimbinganController;
 use App\Http\Controllers\Dosen\MahasiswaController;
 use App\Http\Controllers\Dosen\MataKuliahController;
 use App\Http\Middleware\DosenLocalPreview;
@@ -32,5 +33,10 @@ Route::prefix('dosen')->name('dosen.')->middleware(DosenLocalPreview::class)->gr
         ->name('mahasiswa.index');
     Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'show'])
         ->name('mahasiswa.show');
+
+    Route::get('/mahasiswa-bimbingan', [MahasiswaBimbinganController::class, 'index'])
+        ->name('mahasiswa-bimbingan.index');
+    Route::get('/mahasiswa-bimbingan/{nim}', [MahasiswaBimbinganController::class, 'show'])
+        ->name('mahasiswa-bimbingan.show');
 
 });
