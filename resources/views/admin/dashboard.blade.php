@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,82 +10,13 @@
 
     <div class="min-h-screen lg:flex">
 
-        <!-- Sidebar -->
-        <aside class="w-full bg-slate-900 text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col">
-            <div class="flex items-center gap-3 border-b border-slate-700 px-6 py-6">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold">
-                    S
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold">SIAKAD</h1>
-                    <p class="text-xs text-slate-400">Sistem Informasi Akademik</p>
-                </div>
-            </div>
+        {{-- Sidebar bersama --}}
+        @include('admin.partials.sidebar', ['active' => 'dashboard'])
 
-            <div class="px-5 py-5">
-                <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Menu Utama
-                </p>
-
-
-
-<nav class="space-y-2">
-    <a href="{{ route('admin.dashboard') }}"
-       class="flex items-center gap-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white">
-        <span>▦</span>
-        Dashboard
-    </a>
-
-    <a href="{{ route('admin.mahasiswa.index') }}"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-        <span>♙</span>
-        Data Mahasiswa
-    </a>
-
-    <a href="{{ route('admin.dosen.index') }}"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-        <span>♧</span>
-        Data Dosen
-    </a>
-
-    <a href="{{ route('admin.mata-kuliah.index') }}"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-        <span>▤</span>
-        Mata Kuliah
-    </a>
-
-    <a href="{{ route('admin.kurikulum.index') }}"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-        <span>▣</span>
-        Kurikulum
-    </a>
-
-    <a href="{{ route('admin.kelas.index') }}"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-        <span>▦</span>
-        Data Kelas
-    </a>
-
-    <a href="{{ route('admin.akun.index') }}"
-       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-slate-800">
-        <span>⚙</span>
-        Akun Pengguna
-    </a>
-</nav>
-
-
-            </div>
-
-            <div class="mt-auto hidden border-t border-slate-700 p-5 lg:block">
-                <p class="text-xs text-slate-500">SIAKAD Admin Panel</p>
-                <p class="mt-1 text-xs text-slate-400">Versi Pengembangan</p>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
+        {{-- Main Content --}}
         <main class="min-w-0 flex-1 lg:ml-64">
 
-            <!-- Header -->
+            {{-- Header --}}
             <header class="flex flex-col gap-4 border-b border-slate-200 bg-white px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
                 <div>
                     <p class="text-sm text-slate-500">Sistem Informasi Akademik</p>
@@ -97,19 +27,21 @@
 
                 <div class="flex items-center gap-3">
                     <div class="text-right">
-                        <p class="text-sm font-semibold text-slate-800">Administrator</p>
+                        <p class="text-sm font-semibold text-slate-800">
+                            {{ Auth::user()->name }}
+                        </p>
                         <p class="text-xs text-slate-500">Admin Sistem</p>
                     </div>
 
                     <div class="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
-                        A
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                     </div>
                 </div>
             </header>
 
             <div class="space-y-8 p-6 lg:p-8">
 
-                <!-- Welcome -->
+                {{-- Welcome --}}
                 <section class="rounded-2xl bg-gradient-to-r from-blue-700 to-indigo-600 p-6 text-white shadow-sm sm:p-8">
                     <p class="text-sm font-medium text-blue-100">
                         Selamat Datang
@@ -123,7 +55,7 @@
                     </p>
                 </section>
 
-                <!-- Statistics -->
+                {{-- Statistics --}}
                 <section>
                     <div class="mb-5">
                         <h3 class="text-lg font-bold text-slate-800">Ringkasan Akademik</h3>
@@ -165,7 +97,7 @@
                     </div>
                 </section>
 
-                <!-- Academic Information -->
+                {{-- Academic Information --}}
                 <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
                     <div class="border-b border-slate-200 px-6 py-5">
                         <h3 class="text-lg font-bold text-slate-800">
@@ -201,9 +133,9 @@
                     </div>
                 </section>
 
-                <!-- Footer -->
+                {{-- Footer --}}
                 <footer class="pb-2 text-center text-xs text-slate-400">
-                    © 2026 SIAKAD - Sistem Informasi Akademik
+                    &copy; 2026 SIAKAD - Sistem Informasi Akademik
                 </footer>
 
             </div>
