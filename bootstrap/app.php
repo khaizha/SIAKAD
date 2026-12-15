@@ -16,6 +16,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
         ]);
+
+        $middleware->redirectGuestsTo('/login');
+
+        $middleware->redirectUsersTo(function (Request $request) {
+            return match ($request->user()?->role) {
+                'admin' => route('admin.dashboard'),
+                'dosen' => route('dosen.dashboard'),
+                'mahasiswa' => route('mahasiswa.dashboard'),
+                default => '/',
+            };
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

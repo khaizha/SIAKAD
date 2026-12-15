@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0F294A">
     <title>@yield('title', 'SIAKAD')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
             --siakad-navy: #0F294A;
@@ -21,6 +22,7 @@
         .navbar-siakad {
             min-height: 4.25rem;
             background: var(--siakad-navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .brand-mark {
@@ -38,9 +40,12 @@
 
         .sidebar {
             --bs-offcanvas-width: 17rem;
+            --bs-offcanvas-bg: var(--siakad-navy);
+            --bs-offcanvas-color: #fff;
             z-index: 1045;
             width: 17rem;
-            background: #fff;
+            background-color: var(--siakad-navy) !important;
+            color: #fff;
         }
 
         .sidebar-nav .nav-link {
@@ -49,23 +54,23 @@
             min-height: 2.75rem;
             padding: 0.65rem 0.85rem;
             border-radius: 0.6rem;
-            color: #526174;
+            color: rgba(255, 255, 255, 0.78);
             font-weight: 500;
         }
 
         .sidebar-nav .nav-link:hover {
-            background: #f0f3f7;
-            color: var(--siakad-navy);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
         }
 
         .sidebar-nav .nav-link.active {
-            background: #e8eef5;
-            color: var(--siakad-navy);
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
             font-weight: 600;
         }
 
         .sidebar-label {
-            color: #8290a1;
+            color: rgba(255, 255, 255, 0.55);
             font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 0.09em;
@@ -83,18 +88,20 @@
                 position: static;
                 visibility: visible;
                 transform: none;
+                background-color: var(--siakad-navy) !important;
                 border-top: 0;
-                border-right: 1px solid #e6eaf0;
+                border-right: 1px solid rgba(255, 255, 255, 0.12);
                 border-bottom: 0;
                 border-left: 0;
             }
         }
     </style>
+    @stack('styles')
 </head>
 <body class="d-flex flex-column min-vh-100">
     @php($role = Auth::user()->role)
 
-    <nav class="navbar navbar-dark navbar-siakad">
+    <nav class="navbar navbar-dark navbar-siakad d-print-none">
         <div class="container-fluid px-3 px-lg-4">
             <div class="d-flex align-items-center gap-2">
                 <button
@@ -124,10 +131,10 @@
     </nav>
 
     <div class="app-shell d-lg-flex flex-grow-1">
-        <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
-            <div class="offcanvas-header d-lg-none border-bottom">
-                <h2 class="offcanvas-title h6 mb-0" id="appSidebarLabel">Navigasi SIAKAD</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
+        <aside class="offcanvas-lg offcanvas-start sidebar d-print-none" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+            <div class="offcanvas-header d-lg-none border-bottom border-light border-opacity-10">
+                <h2 class="offcanvas-title h6 mb-0 text-white" id="appSidebarLabel">Navigasi SIAKAD</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
             </div>
 
             <div class="offcanvas-body d-flex flex-column p-3">
@@ -145,12 +152,11 @@
                         <a class="nav-link" href="#">Persetujuan KRS</a>
                         <a class="nav-link" href="#">Input Nilai</a>
                     @elseif ($role === 'mahasiswa')
-                        <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}" href="{{ route('mahasiswa.dashboard') }}">Dashboard</a>
-                        <a class="nav-link" href="#">Profil</a>
-                        <a class="nav-link" href="#">KRS</a>
-                        <a class="nav-link" href="#">Jadwal Kuliah</a>
-                        <a class="nav-link" href="#">Nilai</a>
-                        <a class="nav-link" href="#">KHS</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}" href="{{ route('mahasiswa.dashboard') }}">Profil</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.krs.index') }}">KRS</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.jadwal.*') ? 'active' : '' }}" href="{{ route('mahasiswa.jadwal.index') }}">Jadwal Kuliah</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.nilai.*') ? 'active' : '' }}" href="{{ route('mahasiswa.nilai.index') }}">Nilai</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.khs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.khs.index') }}">KHS</a>
                     @endif
                 </nav>
             </div>
@@ -163,12 +169,13 @@
                 </div>
             </main>
 
-            <footer class="border-top bg-white px-3 px-md-4 py-3 text-center text-secondary small">
+            <footer class="border-top bg-white px-3 px-md-4 py-3 text-center text-secondary small d-print-none">
                 &copy; {{ date('Y') }} SIAKAD. Sistem Informasi Akademik.
             </footer>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    @stack('scripts')
 </body>
 </html>
