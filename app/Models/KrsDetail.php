@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class KrsDetail extends Model
 {
@@ -26,5 +27,10 @@ class KrsDetail extends Model
     public function mataKuliah(): BelongsTo
     {
         return $this->belongsTo(MataKuliah::class, 'kode_mk', 'kode_mk');
+    }
+
+    public function nilai(): HasOne
+    {
+        return $this->hasOne(Nilai::class, 'krs_detail_id');
     }
 }

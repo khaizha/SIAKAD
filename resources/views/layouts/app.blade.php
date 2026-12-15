@@ -101,7 +101,7 @@
 <body class="d-flex flex-column min-vh-100">
     @php($role = Auth::user()->role)
 
-    <nav class="navbar navbar-dark navbar-siakad">
+    <nav class="navbar navbar-dark navbar-siakad d-print-none">
         <div class="container-fluid px-3 px-lg-4">
             <div class="d-flex align-items-center gap-2">
                 <button
@@ -131,7 +131,7 @@
     </nav>
 
     <div class="app-shell d-lg-flex flex-grow-1">
-        <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+        <aside class="offcanvas-lg offcanvas-start sidebar d-print-none" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
             <div class="offcanvas-header d-lg-none border-bottom border-light border-opacity-10">
                 <h2 class="offcanvas-title h6 mb-0 text-white" id="appSidebarLabel">Navigasi SIAKAD</h2>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
@@ -156,8 +156,8 @@
                         <a class="nav-link" href="#">Profil</a>
                         <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.krs.index') }}">KRS</a>
                         <a class="nav-link {{ request()->routeIs('mahasiswa.jadwal.*') ? 'active' : '' }}" href="{{ route('mahasiswa.jadwal.index') }}">Jadwal Kuliah</a>
-                        <a class="nav-link" href="#">Nilai</a>
-                        <a class="nav-link" href="#">KHS</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.nilai.*') ? 'active' : '' }}" href="{{ route('mahasiswa.nilai.index') }}">Nilai</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.khs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.khs.index') }}">KHS</a>
                     @endif
                 </nav>
             </div>
@@ -170,7 +170,7 @@
                 </div>
             </main>
 
-            <footer class="border-top bg-white px-3 px-md-4 py-3 text-center text-secondary small">
+            <footer class="border-top bg-white px-3 px-md-4 py-3 text-center text-secondary small d-print-none">
                 &copy; {{ date('Y') }} SIAKAD. Sistem Informasi Akademik.
             </footer>
         </div>
