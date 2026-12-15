@@ -28,7 +28,7 @@ class MataKuliah extends Model
 
     public function kurikulum(): BelongsTo
     {
-        return $this->belongsTo(Kurikulum::class);
+        return $this->belongsTo(Kurikulum::class, 'kurikulum_id', 'id');
     }
 
     public function jadwals(): HasMany

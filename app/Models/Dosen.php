@@ -39,13 +39,18 @@ class Dosen extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function mahasiswaBimbingan(): HasMany
+    public function jadwals(): HasMany
+    {
+        return $this->hasMany(Jadwal::class, 'nidn', 'nidn');
+    }
+
+    public function mahasiswaWali(): HasMany
     {
         return $this->hasMany(Mahasiswa::class, 'dosen_wali_nidn', 'nidn');
     }
 
-    public function jadwals(): HasMany
+    public function mahasiswaBimbingan(): HasMany
     {
-        return $this->hasMany(Jadwal::class, 'nidn', 'nidn');
+        return $this->hasMany(Mahasiswa::class, 'dosen_wali_nidn', 'nidn');
     }
 }

@@ -17,7 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
         ]);
 
-        // Redirect pengguna yang sudah login sesuai role.
+        // Pengguna yang belum login diarahkan ke halaman login.
+        $middleware->redirectGuestsTo('/login');
+
+        // Pengguna yang sudah login diarahkan sesuai role.
         $middleware->redirectUsersTo(function (Request $request): string {
             return match ($request->user()?->role) {
                 'admin' => route('admin.dashboard'),
@@ -29,6 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request) =>
+                $request->is('api/*') || $request->expectsJson(),
         );
     })->create();

@@ -12,6 +12,11 @@ use App\Http\Controllers\Admin\KurikulumController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\AkunPenggunaController;
 
+use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
+use App\Http\Controllers\Mahasiswa\JadwalController;
+use App\Http\Controllers\Mahasiswa\KhsController;
+use App\Http\Controllers\Mahasiswa\KrsController;
+
 /*
 |--------------------------------------------------------------------------
 | Halaman Utama
@@ -49,7 +54,6 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
-    // Dashboard
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])
         ->name('admin.dashboard');
 
@@ -157,7 +161,7 @@ Route::middleware(['auth', 'role:dosen'])
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard Mahasiswa
+| Fitur Mahasiswa
 |--------------------------------------------------------------------------
 */
 
@@ -165,7 +169,35 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')
     ->name('mahasiswa.')
     ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboards.mahasiswa');
-        })->name('dashboard');
+
+        Route::get('/dashboard', MahasiswaDashboardController::class)
+            ->name('dashboard');
+
+        // KRS
+        Route::get('/krs', [KrsController::class, 'index'])
+            ->name('krs.index');
+
+        Route::post('/krs/items', [KrsController::class, 'storeItem'])
+            ->name('krs.items.store');
+
+        Route::delete('/krs/items/{detail}', [KrsController::class, 'destroyItem'])
+            ->name('krs.items.destroy');
+
+        Route::post('/krs/submit', [KrsController::class, 'submit'])
+            ->name('krs.submit');
+
+        Route::post('/krs/cancel', [KrsController::class, 'cancel'])
+            ->name('krs.cancel');
+
+        // Jadwal
+        Route::get('/jadwal', JadwalController::class)
+            ->name('jadwal.index');
+
+        // Nilai
+        Route::get('/nilai', [KhsController::class, 'nilai'])
+            ->name('nilai.index');
+
+        // KHS
+        Route::get('/khs', [KhsController::class, 'index'])
+            ->name('khs.index');
     });

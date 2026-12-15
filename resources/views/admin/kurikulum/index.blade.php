@@ -17,6 +17,7 @@
                     <h2 class="text-3xl font-bold text-gray-800">Data Kurikulum</h2>
                     <p class="text-gray-500 mt-1">Kelola data kurikulum akademik.</p>
                 </div>
+
                 <a href="{{ route('admin.kurikulum.create') }}"
                    class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg">
                     + Tambah Kurikulum
@@ -47,31 +48,55 @@
                             <th class="p-4">Aksi</th>
                         </tr>
                     </thead>
+
                     <tbody class="divide-y">
                         @forelse($kurikulums as $kurikulum)
                             <tr>
-                                <td class="p-4">{{ $kurikulums->firstItem() + $loop->index }}</td>
-                                <td class="p-4 font-medium">{{ $kurikulum->kode_kurikulum }}</td>
-                                <td class="p-4">{{ $kurikulum->nama_kurikulum }}</td>
-                                <td class="p-4">{{ $kurikulum->tahun_mulai }}</td>
+                                <td class="p-4">
+                                    {{ $kurikulums->firstItem() + $loop->index }}
+                                </td>
+
+                                <td class="p-4 font-medium">
+                                    {{ $kurikulum->kode_kurikulum }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ $kurikulum->nama_kurikulum }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ $kurikulum->tahun_mulai }}
+                                </td>
+
                                 <td class="p-4">
                                     @if($kurikulum->is_aktif)
-                                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">Aktif</span>
+                                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                            Aktif
+                                        </span>
                                     @else
-                                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">Tidak Aktif</span>
+                                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">
+                                            Tidak Aktif
+                                        </span>
                                     @endif
                                 </td>
+
                                 <td class="p-4">
-                                    <div class="flex gap-3">
+                                    <div class="flex items-center gap-2">
                                         <a href="{{ route('admin.kurikulum.edit', $kurikulum) }}"
-                                           class="text-blue-600 hover:underline">Edit</a>
+                                           class="rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-amber-600">
+                                            Edit
+                                        </a>
 
                                         <form action="{{ route('admin.kurikulum.destroy', $kurikulum) }}"
                                               method="POST"
                                               onsubmit="return confirm('Yakin ingin menghapus kurikulum ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:underline">Hapus</button>
+
+                                            <button type="submit"
+                                                    class="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-700">
+                                                Hapus
+                                            </button>
                                         </form>
                                     </div>
                                 </td>

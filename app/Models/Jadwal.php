@@ -40,4 +40,22 @@ class Jadwal extends Model
     {
         return $this->hasMany(KrsDetail::class, 'jadwal_id', 'id');
     }
+
+    /**
+     * Cek apakah jadwal ini beririsan waktu dengan jadwal lain
+     * pada hari yang sama.
+     */
+    public function bentrokDengan(self $lain): bool
+    {
+        if ($this->hari !== $lain->hari) {
+            return false;
+        }
+
+        $mulaiA = substr((string) $this->jam_mulai, 0, 5);
+        $selesaiA = substr((string) $this->jam_selesai, 0, 5);
+        $mulaiB = substr((string) $lain->jam_mulai, 0, 5);
+        $selesaiB = substr((string) $lain->jam_selesai, 0, 5);
+
+        return $mulaiA < $selesaiB && $selesaiA > $mulaiB;
+    }
 }

@@ -38,4 +38,20 @@ class Krs extends Model
     {
         return $this->hasMany(KrsDetail::class, 'krs_id', 'id');
     }
+
+    public function bisaDiedit(): bool
+    {
+        return in_array($this->status, ['draft', 'ditolak'], true);
+    }
+
+    public function hitungUlangTotalSks(): int
+    {
+        $total = (int) $this->details()
+            ->join('mata_kuliahs', 'mata_kuliahs.kode_mk', '=', 'krs_details.kode_mk')
+            ->sum('mata_kuliahs.sks');
+
+        $this->update(['total_sks' => $total]);
+
+        return $total;
+    }
 }
