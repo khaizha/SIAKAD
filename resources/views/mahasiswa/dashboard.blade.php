@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Mahasiswa')
-@section('heading', 'Dashboard Mahasiswa')
+@section('title', 'Profil Mahasiswa — SIAKAD')
+@section('heading', 'Profil Mahasiswa')
 
 @section('content')
     @php

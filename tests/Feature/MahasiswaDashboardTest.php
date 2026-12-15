@@ -42,7 +42,9 @@ class MahasiswaDashboardTest extends TestCase
             ->assertSee('10 SKS')
             ->assertSee('3,50')
             ->assertSee('Ringkasan IPK')
-            ->assertSee('Belum ada nilai');
+            ->assertSee('Belum ada nilai')
+            ->assertSee('Profil')
+            ->assertDontSee('>Dashboard<', false);
     }
 
     public function test_mahasiswa_bisa_masuk_dan_melihat_dashboard(): void
