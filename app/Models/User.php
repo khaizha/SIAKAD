@@ -24,6 +24,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Relasi satu user memiliki satu data dosen.
+     */
+    public function dosen(): HasOne
+    {
+        return $this->hasOne(Dosen::class, 'user_id');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
