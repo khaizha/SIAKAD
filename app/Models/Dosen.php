@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Dosen extends Model
 {
+    protected $table = 'dosens';
+
     protected $primaryKey = 'nidn';
 
     public $incrementing = false;
@@ -43,6 +45,11 @@ class Dosen extends Model
     }
 
     public function mahasiswaWali(): HasMany
+    {
+        return $this->hasMany(Mahasiswa::class, 'dosen_wali_nidn', 'nidn');
+    }
+
+    public function mahasiswaBimbingan(): HasMany
     {
         return $this->hasMany(Mahasiswa::class, 'dosen_wali_nidn', 'nidn');
     }

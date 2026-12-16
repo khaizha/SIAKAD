@@ -23,6 +23,8 @@ class Krs extends Model
     protected function casts(): array
     {
         return [
+            'semester' => 'integer',
+            'total_sks' => 'integer',
             'verified_at' => 'datetime',
         ];
     }
@@ -34,7 +36,7 @@ class Krs extends Model
 
     public function details(): HasMany
     {
-        return $this->hasMany(KrsDetail::class, 'krs_id');
+        return $this->hasMany(KrsDetail::class, 'krs_id', 'id');
     }
 
     public function bisaDiedit(): bool

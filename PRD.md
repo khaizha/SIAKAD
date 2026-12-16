@@ -1,8 +1,8 @@
 # Product Requirements Document (PRD)
-**Nama Produk:** Sistem Informasi Akademik (SIAKAD) Terintegrasi  
-**Konteks Institusi:** Universitas Jenderal Achmad Yani (UNJANI) — Tugas Besar Implementasi Perangkat Lunak (IPL)  
-**Platform:** Aplikasi Web Responsif (Desktop & Mobile Browser)  
-**Tech Stack:** Laravel 11/12 (PHP 8.2+), Laravel Blade, Bootstrap 5.3, Vanilla JavaScript, MySQL  
+**Nama Produk:** Sistem Informasi Akademik (SIAKAD) Terintegrasi
+**Konteks Institusi:** Universitas Jenderal Achmad Yani (UNJANI) — Tugas Besar Implementasi Perangkat Lunak (IPL)
+**Platform:** Aplikasi Web Responsif (Desktop & Mobile Browser)
+**Tech Stack:** Laravel 11/12 (PHP 8.2+), Laravel Blade, Bootstrap 5.3, Vanilla JavaScript, MySQL
 
 ---
 
