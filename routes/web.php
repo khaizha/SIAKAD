@@ -1,21 +1,24 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
-
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\MahasiswaController;
-use App\Http\Controllers\Admin\DosenController;
-use App\Http\Controllers\Admin\MataKuliahController;
-use App\Http\Controllers\Admin\KurikulumController;
-use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\AkunPenggunaController;
-
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\DosenController as AdminDosenController;
+use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\KurikulumController;
+use App\Http\Controllers\Admin\MahasiswaController as AdminMahasiswaController;
+use App\Http\Controllers\Admin\MataKuliahController as AdminMataKuliahController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Dosen\DashboardController as DosenDashboardController;
+use App\Http\Controllers\Dosen\JadwalMengajarController;
+use App\Http\Controllers\Dosen\MahasiswaBimbinganController;
+use App\Http\Controllers\Dosen\MahasiswaController;
+use App\Http\Controllers\Dosen\MataKuliahController;
 use App\Http\Controllers\Mahasiswa\DashboardController as MahasiswaDashboardController;
 use App\Http\Controllers\Mahasiswa\JadwalController;
 use App\Http\Controllers\Mahasiswa\KhsController;
 use App\Http\Controllers\Mahasiswa\KrsController;
+use App\Http\Middleware\DosenLocalPreview;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -53,65 +56,64 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 */
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
-
-    Route::get('/admin/dashboard', [DashboardController::class, 'index'])
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
         ->name('admin.dashboard');
 
     // CRUD Mahasiswa
-    Route::get('/admin/mahasiswa', [MahasiswaController::class, 'index'])
+    Route::get('/admin/mahasiswa', [AdminMahasiswaController::class, 'index'])
         ->name('admin.mahasiswa.index');
 
-    Route::get('/admin/mahasiswa/create', [MahasiswaController::class, 'create'])
+    Route::get('/admin/mahasiswa/create', [AdminMahasiswaController::class, 'create'])
         ->name('admin.mahasiswa.create');
 
-    Route::post('/admin/mahasiswa', [MahasiswaController::class, 'store'])
+    Route::post('/admin/mahasiswa', [AdminMahasiswaController::class, 'store'])
         ->name('admin.mahasiswa.store');
 
-    Route::get('/admin/mahasiswa/{mahasiswa}/edit', [MahasiswaController::class, 'edit'])
+    Route::get('/admin/mahasiswa/{mahasiswa}/edit', [AdminMahasiswaController::class, 'edit'])
         ->name('admin.mahasiswa.edit');
 
-    Route::put('/admin/mahasiswa/{mahasiswa}', [MahasiswaController::class, 'update'])
+    Route::put('/admin/mahasiswa/{mahasiswa}', [AdminMahasiswaController::class, 'update'])
         ->name('admin.mahasiswa.update');
 
-    Route::delete('/admin/mahasiswa/{mahasiswa}', [MahasiswaController::class, 'destroy'])
+    Route::delete('/admin/mahasiswa/{mahasiswa}', [AdminMahasiswaController::class, 'destroy'])
         ->name('admin.mahasiswa.destroy');
 
     // CRUD Dosen
-    Route::get('/admin/dosen', [DosenController::class, 'index'])
+    Route::get('/admin/dosen', [AdminDosenController::class, 'index'])
         ->name('admin.dosen.index');
 
-    Route::get('/admin/dosen/create', [DosenController::class, 'create'])
+    Route::get('/admin/dosen/create', [AdminDosenController::class, 'create'])
         ->name('admin.dosen.create');
 
-    Route::post('/admin/dosen', [DosenController::class, 'store'])
+    Route::post('/admin/dosen', [AdminDosenController::class, 'store'])
         ->name('admin.dosen.store');
 
-    Route::get('/admin/dosen/{dosen}/edit', [DosenController::class, 'edit'])
+    Route::get('/admin/dosen/{dosen}/edit', [AdminDosenController::class, 'edit'])
         ->name('admin.dosen.edit');
 
-    Route::put('/admin/dosen/{dosen}', [DosenController::class, 'update'])
+    Route::put('/admin/dosen/{dosen}', [AdminDosenController::class, 'update'])
         ->name('admin.dosen.update');
 
-    Route::delete('/admin/dosen/{dosen}', [DosenController::class, 'destroy'])
+    Route::delete('/admin/dosen/{dosen}', [AdminDosenController::class, 'destroy'])
         ->name('admin.dosen.destroy');
 
     // CRUD Mata Kuliah
-    Route::get('/admin/mata-kuliah', [MataKuliahController::class, 'index'])
+    Route::get('/admin/mata-kuliah', [AdminMataKuliahController::class, 'index'])
         ->name('admin.mata-kuliah.index');
 
-    Route::get('/admin/mata-kuliah/create', [MataKuliahController::class, 'create'])
+    Route::get('/admin/mata-kuliah/create', [AdminMataKuliahController::class, 'create'])
         ->name('admin.mata-kuliah.create');
 
-    Route::post('/admin/mata-kuliah', [MataKuliahController::class, 'store'])
+    Route::post('/admin/mata-kuliah', [AdminMataKuliahController::class, 'store'])
         ->name('admin.mata-kuliah.store');
 
-    Route::get('/admin/mata-kuliah/{mataKuliah}/edit', [MataKuliahController::class, 'edit'])
+    Route::get('/admin/mata-kuliah/{mataKuliah}/edit', [AdminMataKuliahController::class, 'edit'])
         ->name('admin.mata-kuliah.edit');
 
-    Route::put('/admin/mata-kuliah/{mataKuliah}', [MataKuliahController::class, 'update'])
+    Route::put('/admin/mata-kuliah/{mataKuliah}', [AdminMataKuliahController::class, 'update'])
         ->name('admin.mata-kuliah.update');
 
-    Route::delete('/admin/mata-kuliah/{mataKuliah}', [MataKuliahController::class, 'destroy'])
+    Route::delete('/admin/mata-kuliah/{mataKuliah}', [AdminMataKuliahController::class, 'destroy'])
         ->name('admin.mata-kuliah.destroy');
 
     // CRUD Kurikulum
@@ -146,22 +148,42 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard Dosen
+| Modul Dosen
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'role:dosen'])
-    ->prefix('dosen')
+Route::prefix('dosen')
     ->name('dosen.')
+    ->middleware([DosenLocalPreview::class, 'role:dosen'])
     ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboards.dosen');
-        })->name('dashboard');
+        Route::get('/dashboard', [DosenDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        Route::get('/jadwal', [JadwalMengajarController::class, 'index'])
+            ->name('jadwal.index');
+
+        Route::get('/mata-kuliah', [MataKuliahController::class, 'index'])
+            ->name('mata-kuliah.index');
+
+        Route::get('/mata-kuliah/{kodeMk}', [MataKuliahController::class, 'show'])
+            ->name('mata-kuliah.show');
+
+        Route::get('/mahasiswa', [MahasiswaController::class, 'index'])
+            ->name('mahasiswa.index');
+
+        Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'show'])
+            ->name('mahasiswa.show');
+
+        Route::get('/mahasiswa-bimbingan', [MahasiswaBimbinganController::class, 'index'])
+            ->name('mahasiswa-bimbingan.index');
+
+        Route::get('/mahasiswa-bimbingan/{nim}', [MahasiswaBimbinganController::class, 'show'])
+            ->name('mahasiswa-bimbingan.show');
     });
 
 /*
 |--------------------------------------------------------------------------
-| Fitur Mahasiswa
+| Modul Mahasiswa
 |--------------------------------------------------------------------------
 */
 
@@ -169,7 +191,6 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')
     ->name('mahasiswa.')
     ->group(function () {
-
         Route::get('/dashboard', MahasiswaDashboardController::class)
             ->name('dashboard');
 
