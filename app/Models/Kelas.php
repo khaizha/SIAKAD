@@ -19,11 +19,11 @@ class Kelas extends Model
 
     public function mahasiswas(): HasMany
     {
-        return $this->hasMany(Mahasiswa::class, 'kelas_id');
+        return $this->hasMany(Mahasiswa::class, 'kelas_id', 'id');
     }
 
     public function jadwals(): HasMany
     {
-        return $this->hasMany(Jadwal::class, 'kelas_id');
+        return $this->hasMany(Jadwal::class, 'kelas_id', 'id');
     }
 }

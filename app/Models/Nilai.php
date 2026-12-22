@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Nilai extends Model
 {
-    /** @var array<string, float> */
+    /**
+     * Konversi nilai huruf menjadi bobot.
+     */
     public const BOBOT_HURUF = [
         'A' => 4.00,
         'A-' => 3.75,
@@ -17,6 +19,8 @@ class Nilai extends Model
         'D' => 1.00,
         'E' => 0.00,
     ];
+
+    protected $table = 'nilais';
 
     protected $fillable = [
         'nim',
@@ -41,9 +45,15 @@ class Nilai extends Model
         ];
     }
 
-    public static function hitungNilaiAkhir(float $tugas, float $uts, float $uas): float
-    {
-        return round((0.10 * $tugas) + (0.30 * $uts) + (0.60 * $uas), 2);
+    public static function hitungNilaiAkhir(
+        float $tugas,
+        float $uts,
+        float $uas
+    ): float {
+        return round(
+            (0.10 * $tugas) + (0.30 * $uts) + (0.60 * $uas),
+            2
+        );
     }
 
     public static function konversiHuruf(float $nilaiAkhir): string
@@ -65,7 +75,9 @@ class Nilai extends Model
             return self::BOBOT_HURUF[$nilai] ?? 0.00;
         }
 
-        return self::BOBOT_HURUF[self::konversiHuruf($nilai)] ?? 0.00;
+        return self::BOBOT_HURUF[
+            self::konversiHuruf($nilai)
+        ] ?? 0.00;
     }
 
     public function mahasiswa(): BelongsTo
@@ -80,6 +92,6 @@ class Nilai extends Model
 
     public function krsDetail(): BelongsTo
     {
-        return $this->belongsTo(KrsDetail::class, 'krs_detail_id');
+        return $this->belongsTo(KrsDetail::class, 'krs_detail_id', 'id');
     }
 }

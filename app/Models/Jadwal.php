@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Jadwal extends Model
 {
+    protected $table = 'jadwals';
+
     protected $fillable = [
         'kode_mk',
         'nidn',
@@ -31,16 +33,17 @@ class Jadwal extends Model
 
     public function kelas(): BelongsTo
     {
-        return $this->belongsTo(Kelas::class, 'kelas_id');
+        return $this->belongsTo(Kelas::class, 'kelas_id', 'id');
     }
 
     public function krsDetails(): HasMany
     {
-        return $this->hasMany(KrsDetail::class, 'jadwal_id');
+        return $this->hasMany(KrsDetail::class, 'jadwal_id', 'id');
     }
 
     /**
-     * Cek apakah jadwal ini beririsan waktu dengan jadwal lain pada hari yang sama.
+     * Cek apakah jadwal ini beririsan waktu dengan jadwal lain
+     * pada hari yang sama.
      */
     public function bentrokDengan(self $lain): bool
     {

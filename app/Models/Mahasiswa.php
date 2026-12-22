@@ -46,12 +46,12 @@ class Mahasiswa extends Model
 
     public function kelas(): BelongsTo
     {
-        return $this->belongsTo(Kelas::class, 'kelas_id');
+        return $this->belongsTo(Kelas::class, 'kelas_id', 'id');
     }
 
     public function kurikulum(): BelongsTo
     {
-        return $this->belongsTo(Kurikulum::class, 'kurikulum_id');
+        return $this->belongsTo(Kurikulum::class, 'kurikulum_id', 'id');
     }
 
     public function krs(): HasMany
@@ -65,16 +65,7 @@ class Mahasiswa extends Model
     }
 
     /**
-     * Total SKS dari KRS disetujui dan IPK kumulatif dari nilai yang sudah ada.
-     *
-     * @return array{
-     *     total_sks_diambil: int,
-     *     total_sks_dinilai: int,
-     *     total_mutu: float,
-     *     jumlah_mk: int,
-     *     ipk: float|null,
-     *     per_semester: list<array{semester: int, tahun_ajaran: string, sks_diambil: int, ips: float|null}>
-     * }
+     * Ringkasan akademik mahasiswa.
      */
     public function ringkasanAkademik(): array
     {
@@ -99,41 +90,7 @@ class Mahasiswa extends Model
     }
 
     /**
-     * Rekap lengkap KHS dan nilai per semester beserta perhitungan otomatis IPS dan IPK.
-     *
-     * @return array{
-     *     total_sks_diambil: int,
-     *     total_sks_dinilai: int,
-     *     total_sks_lulus: int,
-     *     total_mutu: float,
-     *     jumlah_mk: int,
-     *     ipk: float|null,
-     *     per_semester: list<array{
-     *         semester: int,
-     *         tahun_ajaran: string,
-     *         sks_diambil: int,
-     *         sks_dinilai: int,
-     *         sks_lulus: int,
-     *         total_mutu: float,
-     *         ips: float|null,
-     *         ipk_kumulatif: float|null,
-     *         items: list<array{
-     *             kode_mk: string,
-     *             nama_mk: string,
-     *             sks: int,
-     *             kategori: string,
-     *             dosen: string,
-     *             nilai_tugas: float|null,
-     *             nilai_uts: float|null,
-     *             nilai_uas: float|null,
-     *             nilai_akhir: float|null,
-     *             nilai_huruf: string|null,
-     *             bobot: float|null,
-     *             mutu: float|null,
-     *             sudah_dinilai: bool
-     *         }>
-     *     }>
-     * }
+     * Rekap lengkap KHS, nilai, IPS, dan IPK mahasiswa.
      */
     public function rekapHasilStudi(): array
     {
@@ -155,7 +112,12 @@ class Mahasiswa extends Model
 
         $perSemester = $krsDisetujui
             ->groupBy('semester')
-            ->map(function ($barisKrs, $semester) use (&$totalSksDinilai, &$totalSksLulus, &$totalMutu, &$jumlahMkDinilai): array {
+            ->map(function ($barisKrs, $semester) use (
+                &$totalSksDinilai,
+                &$totalSksLulus,
+                &$totalMutu,
+                &$jumlahMkDinilai
+            ): array {
                 $semester = (int) $semester;
                 $sksDinilaiSemester = 0;
                 $sksLulusSemester = 0;
@@ -167,13 +129,22 @@ class Mahasiswa extends Model
                         $mk = $detail->mataKuliah;
                         $nilai = $detail->nilai;
                         $sks = (int) ($mk?->sks ?? 0);
-                        $sudahDinilai = $nilai !== null && filled($nilai->nilai_huruf);
-                        $bobot = $sudahDinilai ? (float) $nilai->bobot : null;
-                        $mutu = $sudahDinilai ? round($sks * $bobot, 2) : null;
+
+                        $sudahDinilai = $nilai !== null
+                            && filled($nilai->nilai_huruf);
+
+                        $bobot = $sudahDinilai
+                            ? (float) $nilai->bobot
+                            : null;
+
+                        $mutu = $sudahDinilai
+                            ? round($sks * $bobot, 2)
+                            : null;
 
                         if ($sudahDinilai) {
                             $sksDinilaiSemester += $sks;
                             $mutuSemester += $sks * $bobot;
+
                             $totalSksDinilai += $sks;
                             $totalMutu += $sks * $bobot;
                             $jumlahMkDinilai++;
@@ -202,7 +173,11 @@ class Mahasiswa extends Model
                     }
                 }
 
-                usort($items, fn (array $a, array $b): int => strcmp($a['kode_mk'], $b['kode_mk']));
+                usort(
+                    $items,
+                    fn (array $a, array $b): int =>
+                        strcmp($a['kode_mk'], $b['kode_mk'])
+                );
 
                 return [
                     'semester' => $semester,
@@ -211,8 +186,12 @@ class Mahasiswa extends Model
                     'sks_dinilai' => $sksDinilaiSemester,
                     'sks_lulus' => $sksLulusSemester,
                     'total_mutu' => round($mutuSemester, 2),
-                    'ips' => $sksDinilaiSemester > 0 ? round($mutuSemester / $sksDinilaiSemester, 2) : null,
-                    'ipk_kumulatif' => $totalSksDinilai > 0 ? round($totalMutu / $totalSksDinilai, 2) : null,
+                    'ips' => $sksDinilaiSemester > 0
+                        ? round($mutuSemester / $sksDinilaiSemester, 2)
+                        : null,
+                    'ipk_kumulatif' => $totalSksDinilai > 0
+                        ? round($totalMutu / $totalSksDinilai, 2)
+                        : null,
                     'items' => $items,
                 ];
             })
@@ -225,7 +204,9 @@ class Mahasiswa extends Model
             'total_sks_lulus' => $totalSksLulus,
             'total_mutu' => round($totalMutu, 2),
             'jumlah_mk' => $jumlahMkDinilai,
-            'ipk' => $totalSksDinilai > 0 ? round($totalMutu / $totalSksDinilai, 2) : null,
+            'ipk' => $totalSksDinilai > 0
+                ? round($totalMutu / $totalSksDinilai, 2)
+                : null,
             'per_semester' => $perSemester,
         ];
     }

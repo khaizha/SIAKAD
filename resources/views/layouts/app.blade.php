@@ -5,8 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0F294A">
     <title>@yield('title', 'SIAKAD')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
     <style>
         :root {
             --siakad-navy: #0F294A;
@@ -23,6 +30,34 @@
             min-height: 4.25rem;
             background: var(--siakad-navy);
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .navbar-siakad .navbar-brand,
+        .navbar-siakad .text-white {
+            color: #fff !important;
+        }
+
+        .btn-siakad-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: #0F294A;
+            --bs-btn-border-color: #0F294A;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: #173c68;
+            --bs-btn-hover-border-color: #173c68;
+            --bs-btn-focus-shadow-rgb: 15, 41, 74;
+        }
+
+        .navbar-user-avatar {
+            display: inline-grid;
+            width: 2.25rem;
+            height: 2.25rem;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
         }
 
         .brand-mark {
@@ -96,8 +131,10 @@
             }
         }
     </style>
+
     @stack('styles')
 </head>
+
 <body class="d-flex flex-column min-vh-100">
     @php($role = Auth::user()->role)
 
@@ -114,50 +151,166 @@
                 >
                     <span aria-hidden="true">&#9776;</span>
                 </button>
-                <a class="navbar-brand d-flex align-items-center gap-2 mb-0 fw-semibold" href="{{ route($role . '.dashboard') }}">
+
+                <a class="navbar-brand d-flex align-items-center gap-2 mb-0 fw-semibold"
+                   href="{{ route($role . '.dashboard') }}">
                     <span class="brand-mark" aria-hidden="true">SA</span>
                     <span>SIAKAD</span>
                 </a>
             </div>
 
             <div class="d-flex align-items-center gap-2 gap-sm-3">
-                <span class="d-none d-sm-inline text-white">{{ Auth::user()->name }}</span>
+                <div class="d-none d-sm-flex align-items-center gap-2 text-white">
+                    <span class="navbar-user-avatar" aria-hidden="true">
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                    </span>
+                    <div class="lh-sm">
+                        <div class="small fw-semibold">{{ Auth::user()->name }}</div>
+                        <div class="small text-white-50">{{ ucfirst($role) }}</div>
+                    </div>
+                </div>
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-light">Keluar</button>
+                    <button type="submit" class="btn btn-siakad-primary btn-sm px-3 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                        <span>Keluar</span>
+                    </button>
                 </form>
             </div>
         </div>
     </nav>
 
     <div class="app-shell d-lg-flex flex-grow-1">
-        <aside class="offcanvas-lg offcanvas-start sidebar d-print-none" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+        <aside
+            class="offcanvas-lg offcanvas-start sidebar d-print-none"
+            tabindex="-1"
+            id="appSidebar"
+            aria-labelledby="appSidebarLabel"
+        >
             <div class="offcanvas-header d-lg-none border-bottom border-light border-opacity-10">
-                <h2 class="offcanvas-title h6 mb-0 text-white" id="appSidebarLabel">Navigasi SIAKAD</h2>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu"></button>
+                <h2 class="offcanvas-title h6 mb-0 text-white" id="appSidebarLabel">
+                    Navigasi SIAKAD
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#appSidebar"
+                    aria-label="Tutup menu"
+                ></button>
             </div>
 
             <div class="offcanvas-body d-flex flex-column p-3">
-                <p class="sidebar-label mb-2 px-2">Menu {{ ucfirst($role) }}</p>
+                <p class="sidebar-label mb-2 px-2">
+                    Menu {{ ucfirst($role) }}
+                </p>
+
                 <nav class="sidebar-nav nav flex-column gap-1" aria-label="Navigasi utama">
+
                     @if ($role === 'admin')
-                        <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
-                        <a class="nav-link" href="#">Data Master</a>
-                        <a class="nav-link" href="#">Jadwal</a>
-                        <a class="nav-link" href="#">Laporan</a>
+                        <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                           href="{{ route('admin.dashboard') }}">
+                            <i class="bi bi-grid-1x2 me-2"></i>
+                            Dashboard
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('admin.mahasiswa.*') ? 'active' : '' }}"
+                           href="{{ route('admin.mahasiswa.index') }}">
+                            <i class="bi bi-mortarboard me-2"></i>
+                            Data Mahasiswa
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('admin.dosen.*') ? 'active' : '' }}"
+                           href="{{ route('admin.dosen.index') }}">
+                            <i class="bi bi-person-badge me-2"></i>
+                            Data Dosen
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('admin.mata-kuliah.*') ? 'active' : '' }}"
+                           href="{{ route('admin.mata-kuliah.index') }}">
+                            <i class="bi bi-journal-bookmark me-2"></i>
+                            Mata Kuliah
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('admin.kurikulum.*') ? 'active' : '' }}"
+                           href="{{ route('admin.kurikulum.index') }}">
+                            <i class="bi bi-diagram-3 me-2"></i>
+                            Kurikulum
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('admin.kelas.*') ? 'active' : '' }}"
+                           href="{{ route('admin.kelas.index') }}">
+                            <i class="bi bi-door-open me-2"></i>
+                            Data Kelas
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('admin.akun.*') ? 'active' : '' }}"
+                           href="{{ route('admin.akun.index') }}">
+                            <i class="bi bi-person-gear me-2"></i>
+                            Akun Pengguna
+                        </a>
+
                     @elseif ($role === 'dosen')
-                        <a class="nav-link {{ request()->routeIs('dosen.dashboard') ? 'active' : '' }}" href="{{ route('dosen.dashboard') }}">Dashboard</a>
-                        <a class="nav-link" href="#">Jadwal Mengajar</a>
-                        <a class="nav-link" href="#">Mahasiswa</a>
-                        <a class="nav-link" href="#">Persetujuan KRS</a>
-                        <a class="nav-link" href="#">Input Nilai</a>
+                        <a class="nav-link {{ request()->routeIs('dosen.dashboard') ? 'active' : '' }}"
+                           href="{{ route('dosen.dashboard') }}">
+                            <i class="bi bi-grid-1x2 me-2"></i>
+                            Dashboard
+                        </a>
+
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-calendar-week me-2"></i>
+                            Jadwal Mengajar
+                        </a>
+
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-person-lines-fill me-2"></i>
+                            Mahasiswa
+                        </a>
+
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-check2-square me-2"></i>
+                            Persetujuan KRS
+                        </a>
+
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Input Nilai
+                        </a>
+
                     @elseif ($role === 'mahasiswa')
-                        <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}" href="{{ route('mahasiswa.dashboard') }}">Profil</a>
-                        <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.krs.index') }}">KRS</a>
-                        <a class="nav-link {{ request()->routeIs('mahasiswa.jadwal.*') ? 'active' : '' }}" href="{{ route('mahasiswa.jadwal.index') }}">Jadwal Kuliah</a>
-                        <a class="nav-link {{ request()->routeIs('mahasiswa.nilai.*') ? 'active' : '' }}" href="{{ route('mahasiswa.nilai.index') }}">Nilai</a>
-                        <a class="nav-link {{ request()->routeIs('mahasiswa.khs.*') ? 'active' : '' }}" href="{{ route('mahasiswa.khs.index') }}">KHS</a>
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}"
+                           href="{{ route('mahasiswa.dashboard') }}">
+                            <i class="bi bi-grid-1x2 me-2"></i>
+                            Dashboard
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}"
+                           href="{{ route('mahasiswa.krs.index') }}">
+                            <i class="bi bi-card-checklist me-2"></i>
+                            KRS
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.jadwal.*') ? 'active' : '' }}"
+                           href="{{ route('mahasiswa.jadwal.index') }}">
+                            <i class="bi bi-calendar-week me-2"></i>
+                            Jadwal Kuliah
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.nilai.*') ? 'active' : '' }}"
+                           href="{{ route('mahasiswa.nilai.index') }}">
+                            <i class="bi bi-bar-chart me-2"></i>
+                            Nilai
+                        </a>
+
+                        <a class="nav-link {{ request()->routeIs('mahasiswa.khs.*') ? 'active' : '' }}"
+                           href="{{ route('mahasiswa.khs.index') }}">
+                            <i class="bi bi-file-earmark-text me-2"></i>
+                            KHS
+                        </a>
                     @endif
+
                 </nav>
             </div>
         </aside>
@@ -175,7 +328,10 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tYlHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+
     @stack('scripts')
 </body>
 </html>
