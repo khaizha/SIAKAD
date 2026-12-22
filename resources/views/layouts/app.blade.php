@@ -32,6 +32,34 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
+        .navbar-siakad .navbar-brand,
+        .navbar-siakad .text-white {
+            color: #fff !important;
+        }
+
+        .btn-siakad-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: #0F294A;
+            --bs-btn-border-color: #0F294A;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: #173c68;
+            --bs-btn-hover-border-color: #173c68;
+            --bs-btn-focus-shadow-rgb: 15, 41, 74;
+        }
+
+        .navbar-user-avatar {
+            display: inline-grid;
+            width: 2.25rem;
+            height: 2.25rem;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
         .brand-mark {
             display: inline-grid;
             width: 2.25rem;
@@ -132,14 +160,21 @@
             </div>
 
             <div class="d-flex align-items-center gap-2 gap-sm-3">
-                <span class="d-none d-sm-inline text-white">
-                    {{ Auth::user()->name }}
-                </span>
+                <div class="d-none d-sm-flex align-items-center gap-2 text-white">
+                    <span class="navbar-user-avatar" aria-hidden="true">
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                    </span>
+                    <div class="lh-sm">
+                        <div class="small fw-semibold">{{ Auth::user()->name }}</div>
+                        <div class="small text-white-50">{{ ucfirst($role) }}</div>
+                    </div>
+                </div>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-sm btn-outline-light">
-                        Keluar
+                    <button type="submit" class="btn btn-siakad-primary btn-sm px-3 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                        <span>Keluar</span>
                     </button>
                 </form>
             </div>
@@ -177,84 +212,101 @@
                     @if ($role === 'admin')
                         <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
                            href="{{ route('admin.dashboard') }}">
+                            <i class="bi bi-grid-1x2 me-2"></i>
                             Dashboard
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('admin.mahasiswa.*') ? 'active' : '' }}"
                            href="{{ route('admin.mahasiswa.index') }}">
+                            <i class="bi bi-mortarboard me-2"></i>
                             Data Mahasiswa
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('admin.dosen.*') ? 'active' : '' }}"
                            href="{{ route('admin.dosen.index') }}">
+                            <i class="bi bi-person-badge me-2"></i>
                             Data Dosen
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('admin.mata-kuliah.*') ? 'active' : '' }}"
                            href="{{ route('admin.mata-kuliah.index') }}">
+                            <i class="bi bi-journal-bookmark me-2"></i>
                             Mata Kuliah
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('admin.kurikulum.*') ? 'active' : '' }}"
                            href="{{ route('admin.kurikulum.index') }}">
+                            <i class="bi bi-diagram-3 me-2"></i>
                             Kurikulum
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('admin.kelas.*') ? 'active' : '' }}"
                            href="{{ route('admin.kelas.index') }}">
+                            <i class="bi bi-door-open me-2"></i>
                             Data Kelas
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('admin.akun.*') ? 'active' : '' }}"
                            href="{{ route('admin.akun.index') }}">
+                            <i class="bi bi-person-gear me-2"></i>
                             Akun Pengguna
                         </a>
 
                     @elseif ($role === 'dosen')
                         <a class="nav-link {{ request()->routeIs('dosen.dashboard') ? 'active' : '' }}"
                            href="{{ route('dosen.dashboard') }}">
+                            <i class="bi bi-grid-1x2 me-2"></i>
                             Dashboard
                         </a>
 
                         <a class="nav-link" href="#">
+                            <i class="bi bi-calendar-week me-2"></i>
                             Jadwal Mengajar
                         </a>
 
                         <a class="nav-link" href="#">
+                            <i class="bi bi-person-lines-fill me-2"></i>
                             Mahasiswa
                         </a>
 
                         <a class="nav-link" href="#">
+                            <i class="bi bi-check2-square me-2"></i>
                             Persetujuan KRS
                         </a>
 
                         <a class="nav-link" href="#">
+                            <i class="bi bi-pencil-square me-2"></i>
                             Input Nilai
                         </a>
 
                     @elseif ($role === 'mahasiswa')
                         <a class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}"
                            href="{{ route('mahasiswa.dashboard') }}">
+                            <i class="bi bi-grid-1x2 me-2"></i>
                             Dashboard
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('mahasiswa.krs.*') ? 'active' : '' }}"
                            href="{{ route('mahasiswa.krs.index') }}">
+                            <i class="bi bi-card-checklist me-2"></i>
                             KRS
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('mahasiswa.jadwal.*') ? 'active' : '' }}"
                            href="{{ route('mahasiswa.jadwal.index') }}">
+                            <i class="bi bi-calendar-week me-2"></i>
                             Jadwal Kuliah
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('mahasiswa.nilai.*') ? 'active' : '' }}"
                            href="{{ route('mahasiswa.nilai.index') }}">
+                            <i class="bi bi-bar-chart me-2"></i>
                             Nilai
                         </a>
 
                         <a class="nav-link {{ request()->routeIs('mahasiswa.khs.*') ? 'active' : '' }}"
                            href="{{ route('mahasiswa.khs.index') }}">
+                            <i class="bi bi-file-earmark-text me-2"></i>
                             KHS
                         </a>
                     @endif
