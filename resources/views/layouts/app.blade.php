@@ -246,6 +246,12 @@
                             Data Kelas
                         </a>
 
+                        <a class="nav-link {{ request()->routeIs('admin.jadwal.*') ? 'active' : '' }}"
+                           href="{{ route('admin.jadwal.index') }}">
+                            <i class="bi bi-calendar-week me-2"></i>
+                            Jadwal Kuliah
+                        </a>
+
                         <a class="nav-link {{ request()->routeIs('admin.akun.*') ? 'active' : '' }}"
                            href="{{ route('admin.akun.index') }}">
                             <i class="bi bi-person-gear me-2"></i>

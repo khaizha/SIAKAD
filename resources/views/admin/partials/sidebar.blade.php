@@ -8,6 +8,7 @@
         ['key' => 'mata-kuliah', 'icon' => '&#9636;', 'label' => 'Mata Kuliah', 'route' => 'admin.mata-kuliah.index'],
         ['key' => 'kurikulum', 'icon' => '&#9635;', 'label' => 'Kurikulum', 'route' => 'admin.kurikulum.index'],
         ['key' => 'kelas', 'icon' => '&#9638;', 'label' => 'Data Kelas', 'route' => 'admin.kelas.index'],
+        ['key' => 'jadwal', 'icon' => '&#9716;', 'label' => 'Jadwal Kuliah', 'route' => 'admin.jadwal.index'],
         ['key' => 'akun', 'icon' => '&#9881;', 'label' => 'Akun Pengguna', 'route' => 'admin.akun.index'],
     ];
 @endphp

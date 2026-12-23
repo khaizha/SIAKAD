@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AkunPenggunaController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DosenController as AdminDosenController;
+use App\Http\Controllers\Admin\JadwalController as AdminJadwalController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\KurikulumController;
 use App\Http\Controllers\Admin\MahasiswaController as AdminMahasiswaController;
@@ -125,6 +126,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->parameters(['kelas' => 'kelas'])
         ->except(['show'])
         ->names('admin.kelas');
+
+    // CRUD Jadwal Kuliah
+    Route::resource('admin/jadwal', AdminJadwalController::class)
+        ->parameters(['jadwal' => 'jadwal'])
+        ->except(['show'])
+        ->names('admin.jadwal');
 
     // CRUD Akun Pengguna
     Route::get('/admin/akun-pengguna', [AkunPenggunaController::class, 'index'])
